@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Message Lifecycle — Connecfy Documentation</title>
+<meta name="description" content="Every status an outbound or inbound Connecfy message can hold, what triggers each transition, and what delivered actually confirms.">
+<link rel="canonical" href="https://docs.connecfy.com/sms/lifecycle/">
+<meta property="og:title" content="Message Lifecycle — Connecfy Documentation">
+<meta property="og:description" content="Every status an outbound or inbound Connecfy message can hold, what triggers each transition, and what delivered actually confirms.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://docs.connecfy.com/sms/lifecycle/">
+<meta name="theme-color" content="#1D4E9B">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../css/docs.css">
+</head>
+<body data-root="../../" data-page="/sms/lifecycle/">
+<a class="skip-link" href="#main-content">Skip to content</a>
+
+<header class="topbar">
+  <button class="menu-btn" id="menu-btn" aria-label="Toggle navigation" aria-expanded="false" aria-controls="sidebar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  </button>
+  <a class="brand" href="../../">
+    <span class="mark">C</span>
+    Connecfy <span class="sep">/</span> <span class="subword">Docs</span>
+  </a>
+  <nav class="topnav">
+    <a href="../../reference/">API Reference</a>
+    <a href="../../guides/first-sms/">Guides</a>
+    <a href="../../changelog/">Changelog</a>
+  </nav>
+  <div class="topbar-spacer"></div>
+  <div class="search-box">
+    <svg class="icon-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input id="doc-search-input" type="text" placeholder="Search docs…" autocomplete="off" aria-label="Search documentation">
+    <kbd class="kbd-hint">/</kbd>
+    <div class="search-results" id="doc-search-results" role="listbox"></div>
+  </div>
+  <span class="version-badge">v1</span>
+  <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode">
+    <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
+  </button>
+  <a class="icon-btn" href="https://github.com/yasser-mansour/connecfy" target="_blank" rel="noopener noreferrer" aria-label="Connecfy on GitHub">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.73.5.98 5.24.98 11.5c0 4.86 3.15 8.98 7.52 10.43.55.1.75-.24.75-.53v-2.06c-3.06.67-3.7-1.3-3.7-1.3-.5-1.27-1.22-1.61-1.22-1.61-1-.68.08-.67.08-.67 1.1.08 1.68 1.13 1.68 1.13.98 1.68 2.57 1.2 3.2.91.1-.71.38-1.2.7-1.47-2.44-.28-5-1.22-5-5.43 0-1.2.43-2.18 1.13-2.94-.11-.28-.49-1.4.1-2.92 0 0 .93-.3 3.04 1.12a10.6 10.6 0 0 1 5.54 0c2.11-1.42 3.04-1.12 3.04-1.12.6 1.52.22 2.64.1 2.92.71.76 1.13 1.73 1.13 2.94 0 4.22-2.57 5.15-5.02 5.42.4.34.75 1 .75 2.03v3.01c0 .3.2.64.76.53A10.99 10.99 0 0 0 23 11.5C23 5.24 18.27.5 12 .5z"/></svg>
+  </a>
+</header>
+
+<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+<nav class="sidebar" id="sidebar" aria-label="Documentation">
+  <div id="sidebar-nav"></div>
+</nav>
+
+<div class="shell">
+<div class="content-wrap with-toc">
+<main class="content" id="main-content">
+
+  <h1>Message Lifecycle</h1>
+  <p class="lead">Every message — sent or received — has exactly one status at any moment. Outbound and inbound use the same field, but reach it from opposite directions.</p>
+
+  <h2 id="outbound">Outbound</h2>
+  <div class="flow-block"><span class="fnode">queued</span> → <span class="fnode">sending</span> → <span class="fnode">sent</span> → <span class="fnode">delivered</span>
+                  └──→ <span class="fnode">failed</span>  (after retries are exhausted)</div>
+
+  <table class="param-table">
+    <thead><tr><th>Status</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td><span class="status-chip st-queued">queued</span></td><td>Written to the queue. Waiting for the owning SIM's next poll.</td></tr>
+      <tr><td><span class="status-chip st-sending">sending</span></td><td>A SIM has claimed it and is handing it to Android's SmsManager.</td></tr>
+      <tr><td><span class="status-chip st-sent">sent</span></td><td>The phone's radio confirmed transmission to the carrier.</td></tr>
+      <tr><td><span class="status-chip st-delivered">delivered</span></td><td>A delivery receipt came back from the recipient's carrier network.</td></tr>
+      <tr><td><span class="status-chip st-failed">failed</span></td><td>Every retry was used. See below for what leads here.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout warn">
+    <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    <p><strong class="callout-label">Delivered isn't universal</strong>Not every carrier network sends a delivery receipt back. A message stuck at <code>sent</code> with no further update usually did arrive — the absence of <code>delivered</code> is not itself evidence of failure.</p>
+  </div>
+
+  <h3 id="how-failed-happens">How a message reaches <code>failed</code></h3>
+  <p>Two distinct paths lead here:</p>
+  <ul>
+    <li><strong>The phone tried and couldn't.</strong> Android's SmsManager reported an error (no signal, malformed number, carrier rejection) and the SIM reports that back directly.</li>
+    <li><strong>The phone went silent.</strong> A SIM that claims a message and then never reports back — killed process, dead battery, SIM pulled — leaves that message in <code>sending</code>. Connecfy notices this lazily (the next time any of that account's SIMs polls for work) once <strong>3 minutes</strong> pass with no report, and puts the message back in the queue for another SIM to try. This happens up to <strong>3 times</strong> total before the message is marked <code>failed</code> with reason "Delivery timeout."</li>
+  </ul>
+
+  <h2 id="inbound">Inbound</h2>
+  <p>Simpler — there's only one state. A received text is written directly as:</p>
+  <p><span class="status-chip st-received">received</span> — the terminal, and only, status for inbound messages. There's no queued/sending phase because nothing was ever dispatched; the SIM is just reporting something that already happened. See <a href="../receiving/">Receiving SMS</a>.</p>
+
+  <h2 id="checking-status">Checking status</h2>
+  <p>Poll <code>GET /api/v1/sms/&lt;message_id&gt;/</code> with your API key. There's no webhook for status changes today — see <a href="../../guides/reliable-integrations/">Building Reliable Integrations</a> for a sane polling interval.</p>
+
+  <div id="page-nav-mount" class="page-nav"></div>
+
+  <div class="doc-footer">
+    <span>Connecfy API v1</span>
+    <a href="https://github.com/yasser-mansour/connecfy/edit/main/docs/sms/lifecycle/index.html" target="_blank" rel="noopener noreferrer">Edit this page on GitHub</a>
+  </div>
+</main>
+<aside class="page-toc" id="page-toc">
+  <div class="toc-inner">
+    <h4>On this page</h4>
+    <ul id="page-toc-list"></ul>
+  </div>
+</aside>
+</div>
+</div>
+
+<script src="../../js/nav-data.js"></script>
+<script src="../../js/search-index.js"></script>
+<script src="../../js/layout.js"></script>
+<script src="../../js/copy.js"></script>
+<script src="../../js/search.js"></script>
+</body>
+</html>

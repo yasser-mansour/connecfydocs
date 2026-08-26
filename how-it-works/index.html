@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Connecfy Works — Connecfy Documentation</title>
+<meta name="description" content="The polling and claiming model behind Connecfy: how a queued message reaches a phone, why it takes up to 20 seconds, and what happens when a gateway goes offline mid-send.">
+<link rel="canonical" href="https://docs.connecfy.com/how-it-works/">
+<meta property="og:title" content="How Connecfy Works — Connecfy Documentation">
+<meta property="og:description" content="The polling and claiming model behind Connecfy: how a queued message reaches a phone, why it takes up to 20 seconds, and what happens when a gateway goes offline mid-send.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://docs.connecfy.com/how-it-works/">
+<meta name="theme-color" content="#1D4E9B">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/docs.css">
+</head>
+<body data-root="../" data-page="/how-it-works/">
+<a class="skip-link" href="#main-content">Skip to content</a>
+
+<header class="topbar">
+  <button class="menu-btn" id="menu-btn" aria-label="Toggle navigation" aria-expanded="false" aria-controls="sidebar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  </button>
+  <a class="brand" href="../">
+    <span class="mark">C</span>
+    Connecfy <span class="sep">/</span> <span class="subword">Docs</span>
+  </a>
+  <nav class="topnav">
+    <a href="../reference/">API Reference</a>
+    <a href="../guides/first-sms/">Guides</a>
+    <a href="../changelog/">Changelog</a>
+  </nav>
+  <div class="topbar-spacer"></div>
+  <div class="search-box">
+    <svg class="icon-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input id="doc-search-input" type="text" placeholder="Search docs…" autocomplete="off" aria-label="Search documentation">
+    <kbd class="kbd-hint">/</kbd>
+    <div class="search-results" id="doc-search-results" role="listbox"></div>
+  </div>
+  <span class="version-badge">v1</span>
+  <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode">
+    <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
+  </button>
+  <a class="icon-btn" href="https://github.com/yasser-mansour/connecfy" target="_blank" rel="noopener noreferrer" aria-label="Connecfy on GitHub">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.73.5.98 5.24.98 11.5c0 4.86 3.15 8.98 7.52 10.43.55.1.75-.24.75-.53v-2.06c-3.06.67-3.7-1.3-3.7-1.3-.5-1.27-1.22-1.61-1.22-1.61-1-.68.08-.67.08-.67 1.1.08 1.68 1.13 1.68 1.13.98 1.68 2.57 1.2 3.2.91.1-.71.38-1.2.7-1.47-2.44-.28-5-1.22-5-5.43 0-1.2.43-2.18 1.13-2.94-.11-.28-.49-1.4.1-2.92 0 0 .93-.3 3.04 1.12a10.6 10.6 0 0 1 5.54 0c2.11-1.42 3.04-1.12 3.04-1.12.6 1.52.22 2.64.1 2.92.71.76 1.13 1.73 1.13 2.94 0 4.22-2.57 5.15-5.02 5.42.4.34.75 1 .75 2.03v3.01c0 .3.2.64.76.53A10.99 10.99 0 0 0 23 11.5C23 5.24 18.27.5 12 .5z"/></svg>
+  </a>
+</header>
+
+<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+<nav class="sidebar" id="sidebar" aria-label="Documentation">
+  <div id="sidebar-nav"></div>
+</nav>
+
+<div class="shell">
+<div class="content-wrap with-toc">
+<main class="content" id="main-content">
+
+  <h1>How Connecfy Works</h1>
+  <p class="lead">The short version: there is no persistent connection between Connecfy and your phones. Every gateway asks for work on a timer. Understanding that one fact explains almost everything about Connecfy's timing and failure behavior.</p>
+
+  <h2 id="polling-not-push">Polling, not push</h2>
+  <p>When your app calls <a href="../api/send-sms/"><code>POST /api/v1/sms/send/</code></a>, the message is written to the queue with status <code>queued</code> and the request returns immediately — nothing is sent yet. The gateway app on the target SIM's phone polls Connecfy roughly <strong>every 20 seconds</strong> asking "anything for me?" That poll is the only moment a queued message can move. There's no SMPP session, no push channel, no way to shortcut this — the average time from API call to a phone picking up the message is about 10 seconds, worst case just under 20.</p>
+
+  <p>A phone reports its own health the same way: a heartbeat call roughly every <strong>15 seconds</strong> carrying battery level and signal strength. If 45 seconds pass with no heartbeat, the dashboard marks that SIM offline — not because Connecfy detected a disconnect event, but because it stopped hearing from it.</p>
+
+  <h2 id="claiming">Claiming a message</h2>
+  <p>Each poll can claim up to 50 queued messages atomically — the database locks the rows it hands out (<code>SELECT … FOR UPDATE SKIP LOCKED</code>) so if you run more than one SIM on the same account, or a poll retries after a slow response, two gateways can never both pick up the same message. Once claimed, a message moves to <code>sending</code> and belongs to that device until it reports back.</p>
+
+  <div class="callout note">
+    <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+    <p><strong class="callout-label">Throughput</strong>One SIM's practical ceiling is roughly 50 messages × 3 polls/minute — a few hundred messages a minute, not a hard platform-wide cap. Sending a large batch faster than one SIM can drain it just means it queues across more poll cycles; spreading the batch across more SIMs raises the ceiling linearly.</p>
+  </div>
+
+  <h2 id="stuck-message-recovery">What happens if a phone drops mid-send</h2>
+  <p>A message claimed by a phone that then loses power, loses its SIM, or crashes would stay stuck in <code>sending</code> forever if nothing intervened. Connecfy doesn't run a background sweep for this — instead, every time <em>any</em> of that account's devices polls for new work, Connecfy first checks for that account's own messages that have been claimed for more than <strong>3 minutes</strong> without a status report, and puts them back in the queue. This happens automatically, up to <strong>3 times</strong> per message; after that it's marked <code>failed</code>. See <a href="../sms/lifecycle/">Message Lifecycle</a> for the full state diagram.</p>
+
+  <h2 id="no-sim-yet">Sending before you own a SIM</h2>
+  <p>If your account has no SIM of its own, sends are routed automatically to Connecfy's shared platform pool — the same polling and claiming mechanism, just against phones Connecfy operates rather than yours. This exists so you can integrate and test immediately; most accounts running real volume connect their own SIM for control over the sending number and dedicated throughput. See <a href="../sim-cards/">SIM Cards</a>.</p>
+
+  <h2 id="receiving-in-reverse">Receiving works the same way, in reverse</h2>
+  <p>An SMS arriving on a paired SIM is picked up by the Android app locally and reported to Connecfy on its next check-in — there's no separate "inbound poll," it rides the same heartbeat cycle. See <a href="../sms/receiving/">Receiving SMS</a> for what's implemented today and its one real limitation.</p>
+
+  <div id="page-nav-mount" class="page-nav"></div>
+
+  <div class="doc-footer">
+    <span>Connecfy API v1</span>
+    <a href="https://github.com/yasser-mansour/connecfy/edit/main/docs/how-it-works/index.html" target="_blank" rel="noopener noreferrer">Edit this page on GitHub</a>
+  </div>
+</main>
+<aside class="page-toc" id="page-toc">
+  <div class="toc-inner">
+    <h4>On this page</h4>
+    <ul id="page-toc-list"></ul>
+  </div>
+</aside>
+</div>
+</div>
+
+<script src="../js/nav-data.js"></script>
+<script src="../js/search-index.js"></script>
+<script src="../js/layout.js"></script>
+<script src="../js/copy.js"></script>
+<script src="../js/search.js"></script>
+</body>
+</html>

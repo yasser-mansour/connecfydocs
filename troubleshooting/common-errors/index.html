@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Common Errors — Connecfy Documentation</title>
+<meta name="description" content="A quick index of the most frequently hit API errors, each pointing straight to its full explanation.">
+<link rel="canonical" href="https://docs.connecfy.com/troubleshooting/common-errors/">
+<meta property="og:title" content="Common Errors — Connecfy Documentation">
+<meta property="og:description" content="A quick index of the most frequently hit API errors, each pointing straight to its full explanation.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://docs.connecfy.com/troubleshooting/common-errors/">
+<meta name="theme-color" content="#1D4E9B">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../css/docs.css">
+</head>
+<body data-root="../../" data-page="/troubleshooting/common-errors/">
+<a class="skip-link" href="#main-content">Skip to content</a>
+
+<header class="topbar">
+  <button class="menu-btn" id="menu-btn" aria-label="Toggle navigation" aria-expanded="false" aria-controls="sidebar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  </button>
+  <a class="brand" href="../../">
+    <span class="mark">C</span>
+    Connecfy <span class="sep">/</span> <span class="subword">Docs</span>
+  </a>
+  <nav class="topnav">
+    <a href="../../reference/">API Reference</a>
+    <a href="../../guides/first-sms/">Guides</a>
+    <a href="../../changelog/">Changelog</a>
+  </nav>
+  <div class="topbar-spacer"></div>
+  <div class="search-box">
+    <svg class="icon-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input id="doc-search-input" type="text" placeholder="Search docs…" autocomplete="off" aria-label="Search documentation">
+    <kbd class="kbd-hint">/</kbd>
+    <div class="search-results" id="doc-search-results" role="listbox"></div>
+  </div>
+  <span class="version-badge">v1</span>
+  <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode">
+    <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
+  </button>
+  <a class="icon-btn" href="https://github.com/yasser-mansour/connecfy" target="_blank" rel="noopener noreferrer" aria-label="Connecfy on GitHub">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.73.5.98 5.24.98 11.5c0 4.86 3.15 8.98 7.52 10.43.55.1.75-.24.75-.53v-2.06c-3.06.67-3.7-1.3-3.7-1.3-.5-1.27-1.22-1.61-1.22-1.61-1-.68.08-.67.08-.67 1.1.08 1.68 1.13 1.68 1.13.98 1.68 2.57 1.2 3.2.91.1-.71.38-1.2.7-1.47-2.44-.28-5-1.22-5-5.43 0-1.2.43-2.18 1.13-2.94-.11-.28-.49-1.4.1-2.92 0 0 .93-.3 3.04 1.12a10.6 10.6 0 0 1 5.54 0c2.11-1.42 3.04-1.12 3.04-1.12.6 1.52.22 2.64.1 2.92.71.76 1.13 1.73 1.13 2.94 0 4.22-2.57 5.15-5.02 5.42.4.34.75 1 .75 2.03v3.01c0 .3.2.64.76.53A10.99 10.99 0 0 0 23 11.5C23 5.24 18.27.5 12 .5z"/></svg>
+  </a>
+</header>
+
+<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+<nav class="sidebar" id="sidebar" aria-label="Documentation">
+  <div id="sidebar-nav"></div>
+</nav>
+
+<div class="shell">
+<div class="content-wrap with-toc">
+<main class="content" id="main-content">
+
+  <h1>Common Errors</h1>
+  <p class="lead">The errors most integrations hit first, with a one-line cause and a link to the full explanation. Complete list: <a href="../../api/errors/">Errors</a>.</p>
+
+  <div class="table-wrap">
+    <table class="param-table">
+      <thead><tr><th>Error</th><th>Usual cause</th><th>Read</th></tr></thead>
+      <tbody>
+        <tr><td><code>401 auth_invalid_key</code></td><td>Wrong, missing, or revoked API key</td><td><a href="../auth-errors/">Authentication Errors</a></td></tr>
+        <tr><td><code>400</code> on <code>to</code> or <code>from</code></td><td>Number isn't in E.164 format (needs a leading <code>+</code> and country code)</td><td><a href="../../api/errors/">Errors</a></td></tr>
+        <tr><td><code>403 from_number_not_found</code></td><td><code>from</code> doesn't match any SIM on your account</td><td><a href="../../api/send-sms/">Sending SMS API</a></td></tr>
+        <tr><td><code>402 quota_exceeded</code></td><td>Monthly SMS limit reached for your plan</td><td><a href="../../api/errors/">Errors</a></td></tr>
+        <tr><td><code>429</code></td><td>More than 120 sends/minute</td><td><a href="../../api/rate-limits/">Rate Limits</a></td></tr>
+        <tr><td>Message stuck at <code>queued</code></td><td>Target SIM offline, or normal ~20s poll delay</td><td><a href="../stuck-queue/">SMS Stuck in Queue</a></td></tr>
+        <tr><td>SIM shows offline</td><td>App not running, or battery optimization killed it</td><td><a href="../sim-offline/">SIM Offline</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div id="page-nav-mount" class="page-nav"></div>
+
+  <div class="doc-footer">
+    <span>Connecfy API v1</span>
+    <a href="https://github.com/yasser-mansour/connecfy/edit/main/docs/troubleshooting/common-errors/index.html" target="_blank" rel="noopener noreferrer">Edit this page on GitHub</a>
+  </div>
+</main>
+<aside class="page-toc" id="page-toc">
+  <div class="toc-inner">
+    <h4>On this page</h4>
+    <ul id="page-toc-list"></ul>
+  </div>
+</aside>
+</div>
+</div>
+
+<script src="../../js/nav-data.js"></script>
+<script src="../../js/search-index.js"></script>
+<script src="../../js/layout.js"></script>
+<script src="../../js/copy.js"></script>
+<script src="../../js/search.js"></script>
+</body>
+</html>
