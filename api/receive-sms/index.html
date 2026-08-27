@@ -136,7 +136,7 @@
     </div>
     <div id="tab-curl" class="code-panel is-active"><div class="code-block">
       <div class="code-head"><span>bash</span><button class="copy-btn" data-copy-btn><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="copy-label">Copy</span></button></div>
-      <pre><code data-copy-source>curl "https://connecfy.com/api/v1/sms/received/?page_size=20" \
+      <pre><code data-copy-source>curl "https://www.connecfy.com/api/v1/sms/received/?page_size=20" \
   -H "Authorization: Bearer $CONNECFY_API_KEY"</code></pre>
     </div></div>
     <div id="tab-py" class="code-panel"><div class="code-block">
@@ -144,7 +144,7 @@
       <pre><code data-copy-source><span class="tok-fn">import</span> os, requests
 
 resp = requests.get(
-    <span class="tok-str">"https://connecfy.com/api/v1/sms/received/"</span>,
+    <span class="tok-str">"https://www.connecfy.com/api/v1/sms/received/"</span>,
     headers={<span class="tok-str">"Authorization"</span>: f<span class="tok-str">"Bearer {os.environ['CONNECFY_API_KEY']}"</span>},
     params={<span class="tok-str">"page_size"</span>: <span class="tok-num">20</span>},
 )
@@ -154,7 +154,7 @@ data = resp.json()
     </div></div>
     <div id="tab-node" class="code-panel"><div class="code-block">
       <div class="code-head"><span>javascript</span><button class="copy-btn" data-copy-btn><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="copy-label">Copy</span></button></div>
-      <pre><code data-copy-source><span class="tok-fn">const</span> res = <span class="tok-fn">await</span> fetch(<span class="tok-str">"https://connecfy.com/api/v1/sms/received/?page_size=20"</span>, {
+      <pre><code data-copy-source><span class="tok-fn">const</span> res = <span class="tok-fn">await</span> fetch(<span class="tok-str">"https://www.connecfy.com/api/v1/sms/received/?page_size=20"</span>, {
   headers: { <span class="tok-str">"Authorization"</span>: `Bearer ${process.env.CONNECFY_API_KEY}` },
 });
 <span class="tok-fn">const</span> { results } = <span class="tok-fn">await</span> res.json();
@@ -162,7 +162,7 @@ results.forEach(m => console.log(m.from_number, m.message));</code></pre>
     </div></div>
     <div id="tab-php" class="code-panel"><div class="code-block">
       <div class="code-head"><span>php</span><button class="copy-btn" data-copy-btn><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="copy-label">Copy</span></button></div>
-      <pre><code data-copy-source>$ch = curl_init(<span class="tok-str">"https://connecfy.com/api/v1/sms/received/?page_size=20"</span>);
+      <pre><code data-copy-source>$ch = curl_init(<span class="tok-str">"https://www.connecfy.com/api/v1/sms/received/?page_size=20"</span>);
 curl_setopt_array($ch, [
     CURLOPT_RETURNTRANSFER => <span class="tok-fn">true</span>,
     CURLOPT_HTTPHEADER => [<span class="tok-str">"Authorization: Bearer "</span> . getenv(<span class="tok-str">"CONNECFY_API_KEY"</span>)],

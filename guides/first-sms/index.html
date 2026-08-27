@@ -63,7 +63,7 @@
   <p>You need exactly two things: an API key (<a href="../../api/api-keys/">create one</a>) and a sender number your account can use. If you haven't connected a SIM yet, don't worry about that yet either — leaving <code>from</code> pointed at your dashboard's platform-pool number works immediately, precisely so this step doesn't block on hardware.</p>
 
   <h2 id="the-request">The request</h2>
-  <div class="code-block"><div class="code-head"><span>bash</span><button class="copy-btn" data-copy-btn><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="copy-label">Copy</span></button></div><pre><code data-copy-source>curl -X POST https://connecfy.com/api/v1/sms/send/ \
+  <div class="code-block"><div class="code-head"><span>bash</span><button class="copy-btn" data-copy-btn><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="copy-label">Copy</span></button></div><pre><code data-copy-source>curl -X POST https://www.connecfy.com/api/v1/sms/send/ \
   -H "Authorization: Bearer $CONNECFY_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{"to": "+212612345678", "from": "+212600000000", "message": "Hello from Connecfy"}'</code></pre></div>
@@ -73,7 +73,7 @@
 
   <h2 id="watching-it-happen">Watching it happen</h2>
   <p>Save the <code>message_id</code> from the response, wait about 20 seconds, then:</p>
-  <div class="code-block"><div class="code-head"><span>bash</span><button class="copy-btn" data-copy-btn><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="copy-label">Copy</span></button></div><pre><code data-copy-source>curl https://connecfy.com/api/v1/sms/&lt;message_id&gt;/ -H "Authorization: Bearer $CONNECFY_API_KEY"</code></pre></div>
+  <div class="code-block"><div class="code-head"><span>bash</span><button class="copy-btn" data-copy-btn><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="copy-label">Copy</span></button></div><pre><code data-copy-source>curl https://www.connecfy.com/api/v1/sms/&lt;message_id&gt;/ -H "Authorization: Bearer $CONNECFY_API_KEY"</code></pre></div>
   <p>You should see <code>status</code> move to <code>sent</code>. It'll also show up immediately in the dashboard's <a href="../../sms/conversations/">Conversations</a> view if you'd rather watch it visually.</p>
 
   <h2 id="if-nothing-happens">If it stays queued</h2>

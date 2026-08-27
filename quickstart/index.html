@@ -84,7 +84,7 @@
       <h3>Send an SMS</h3>
       <div class="code-block">
         <div class="code-head"><span>bash</span><button class="copy-btn" data-copy-btn><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="copy-label">Copy</span></button></div>
-        <pre><code data-copy-source>curl -X POST https://connecfy.com/api/v1/sms/send/ \
+        <pre><code data-copy-source>curl -X POST https://www.connecfy.com/api/v1/sms/send/ \
   -H "Authorization: Bearer $CONNECFY_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
@@ -117,7 +117,7 @@
       <p>Poll for the result (a paired SIM picks up work within ~20 seconds, so don't check faster than that):</p>
       <div class="code-block">
         <div class="code-head"><span>bash</span><button class="copy-btn" data-copy-btn><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="copy-label">Copy</span></button></div>
-        <pre><code data-copy-source>curl https://connecfy.com/api/v1/sms/f3a1b2c4-d5e6-7890-abcd-ef1234567890/ \
+        <pre><code data-copy-source>curl https://www.connecfy.com/api/v1/sms/f3a1b2c4-d5e6-7890-abcd-ef1234567890/ \
   -H "Authorization: Bearer $CONNECFY_API_KEY"</code></pre>
       </div>
       <p><code>status</code> will move through <span class="status-chip st-queued">queued</span> → <span class="status-chip st-sending">sending</span> → <span class="status-chip st-sent">sent</span> → <span class="status-chip st-delivered">delivered</span>, or land on <span class="status-chip st-failed">failed</span>. Full meaning of each in <a href="../sms/lifecycle/">Message Lifecycle</a>.</p>

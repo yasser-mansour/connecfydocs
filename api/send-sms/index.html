@@ -89,7 +89,7 @@
     </div>
     <div id="tab-curl" class="code-panel is-active"><div class="code-block">
       <div class="code-head"><span>bash</span><button class="copy-btn" data-copy-btn><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="copy-label">Copy</span></button></div>
-      <pre><code data-copy-source>curl -X POST https://connecfy.com/api/v1/sms/send/ \
+      <pre><code data-copy-source>curl -X POST https://www.connecfy.com/api/v1/sms/send/ \
   -H "Authorization: Bearer $CONNECFY_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
@@ -104,7 +104,7 @@
       <pre><code data-copy-source><span class="tok-fn">import</span> os, requests
 
 resp = requests.post(
-    <span class="tok-str">"https://connecfy.com/api/v1/sms/send/"</span>,
+    <span class="tok-str">"https://www.connecfy.com/api/v1/sms/send/"</span>,
     headers={<span class="tok-str">"Authorization"</span>: f<span class="tok-str">"Bearer {os.environ['CONNECFY_API_KEY']}"</span>},
     json={
         <span class="tok-str">"to"</span>: <span class="tok-str">"+212612345678"</span>,
@@ -118,7 +118,7 @@ message_id = data[<span class="tok-str">"message_id"</span>]</code></pre>
     </div></div>
     <div id="tab-node" class="code-panel"><div class="code-block">
       <div class="code-head"><span>javascript</span><button class="copy-btn" data-copy-btn><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="copy-label">Copy</span></button></div>
-      <pre><code data-copy-source><span class="tok-fn">const</span> res = <span class="tok-fn">await</span> fetch(<span class="tok-str">"https://connecfy.com/api/v1/sms/send/"</span>, {
+      <pre><code data-copy-source><span class="tok-fn">const</span> res = <span class="tok-fn">await</span> fetch(<span class="tok-str">"https://www.connecfy.com/api/v1/sms/send/"</span>, {
   method: <span class="tok-str">"POST"</span>,
   headers: {
     <span class="tok-str">"Authorization"</span>: `Bearer ${process.env.CONNECFY_API_KEY}`,
@@ -135,7 +135,7 @@ message_id = data[<span class="tok-str">"message_id"</span>]</code></pre>
     </div></div>
     <div id="tab-php" class="code-panel"><div class="code-block">
       <div class="code-head"><span>php</span><button class="copy-btn" data-copy-btn><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="copy-label">Copy</span></button></div>
-      <pre><code data-copy-source>$ch = curl_init(<span class="tok-str">"https://connecfy.com/api/v1/sms/send/"</span>);
+      <pre><code data-copy-source>$ch = curl_init(<span class="tok-str">"https://www.connecfy.com/api/v1/sms/send/"</span>);
 curl_setopt_array($ch, [
     CURLOPT_POST => <span class="tok-fn">true</span>,
     CURLOPT_RETURNTRANSFER => <span class="tok-fn">true</span>,
@@ -170,7 +170,7 @@ $messageId = $data[<span class="tok-str">"message_id"</span>];</code></pre>
 
   <h2 id="checking-status">Checking status afterward</h2>
   <div class="endpoint-bar"><span class="method method-get">GET</span>/api/v1/sms/&lt;message_id&gt;/</div>
-  <div class="code-block"><div class="code-head"><span>bash</span><button class="copy-btn" data-copy-btn><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="copy-label">Copy</span></button></div><pre><code data-copy-source>curl https://connecfy.com/api/v1/sms/f3a1b2c4-d5e6-7890-abcd-ef1234567890/ \
+  <div class="code-block"><div class="code-head"><span>bash</span><button class="copy-btn" data-copy-btn><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="copy-label">Copy</span></button></div><pre><code data-copy-source>curl https://www.connecfy.com/api/v1/sms/f3a1b2c4-d5e6-7890-abcd-ef1234567890/ \
   -H "Authorization: Bearer $CONNECFY_API_KEY"</code></pre></div>
   <div class="code-block"><div class="code-head"><span>JSON</span><button class="copy-btn" data-copy-btn><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="copy-label">Copy</span></button></div><pre><code data-copy-source><span class="tok-comment">// 200 OK</span>
 {
