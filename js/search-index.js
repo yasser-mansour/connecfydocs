@@ -7,7 +7,7 @@ var SEARCH_INDEX = [
     "title": "Introduction",
     "url": "/",
     "section": "Getting Started",
-    "excerpt": "Connecfy is an API and infrastructure layer for sending and receiving SMS through SIM cards installed in connected Android gateways. This page explains the real architecture.",
+    "excerpt": "Connecfy is an API and infrastructure layer for sending and receiving SMS through connected SIM gateways. This page explains the real architecture.",
     "keywords": "",
     "headings": [
       {
@@ -73,7 +73,7 @@ var SEARCH_INDEX = [
         "id": "failures"
       },
       {
-        "text": "Not the same as device or dashboard auth",
+        "text": "Not the same as your dashboard login",
         "id": "other-auth-schemes"
       }
     ]
@@ -420,10 +420,6 @@ var SEARCH_INDEX = [
         "id": "secondary"
       },
       {
-        "text": "Device-facing \u2014 device token",
-        "id": "device"
-      },
-      {
         "text": "Versioning",
         "id": "versioning"
       }
@@ -487,7 +483,7 @@ var SEARCH_INDEX = [
     "title": "SIM Cards",
     "url": "/sim-cards/",
     "section": "SIM Cards",
-    "excerpt": "The SIM is Connecfy's actual sending resource: a physical card in an Android phone, paired to your account, with its own status, number, and history.",
+    "excerpt": "The SIM is Connecfy's actual sending resource: a physical card connected to your account, with its own status, number, and history.",
     "keywords": "",
     "headings": [
       {
@@ -509,31 +505,6 @@ var SEARCH_INDEX = [
       {
         "text": "More on SIMs",
         "id": "next"
-      }
-    ]
-  },
-  {
-    "title": "Gateway & Connectivity",
-    "url": "/sim-cards/gateway/",
-    "section": "SIM Cards",
-    "excerpt": "What the Connecfy Android app is doing in the background: the poll and heartbeat timers, what network access it needs, and why the app has to keep running.",
-    "keywords": "",
-    "headings": [
-      {
-        "text": "What the app is doing",
-        "id": "what-it-does"
-      },
-      {
-        "text": "What it needs",
-        "id": "requirements"
-      },
-      {
-        "text": "Why the app has to keep running",
-        "id": "why-it-has-to-stay-running"
-      },
-      {
-        "text": "Reconnecting after a drop",
-        "id": "reconnecting"
       }
     ]
   },
@@ -637,16 +608,12 @@ var SEARCH_INDEX = [
     "title": "Receiving SMS",
     "url": "/sms/receiving/",
     "section": "SMS",
-    "excerpt": "How to turn on inbound SMS, what Android requires, how a received text reaches Connecfy, duplicate handling, and the one real limitation today.",
+    "excerpt": "How to turn on inbound SMS, how a received text reaches Connecfy, duplicate handling, and the one real limitation today.",
     "keywords": "",
     "headings": [
       {
         "text": "Enabling it",
         "id": "enabling"
-      },
-      {
-        "text": "Android requirements",
-        "id": "requirements"
       },
       {
         "text": "How a text reaches Connecfy",
@@ -704,31 +671,6 @@ var SEARCH_INDEX = [
     ]
   },
   {
-    "title": "Android Connectivity",
-    "url": "/troubleshooting/android-connectivity/",
-    "section": "Troubleshooting",
-    "excerpt": "Diagnosing a Connecfy gateway phone that won't pair, won't stay online, or won't send \u2014 from the Android side.",
-    "keywords": "",
-    "headings": [
-      {
-        "text": "Pairing never succeeds",
-        "id": "pairing-fails"
-      },
-      {
-        "text": "Was working, now isn't",
-        "id": "was-working-now-isnt"
-      },
-      {
-        "text": "SMS permission issues",
-        "id": "permissions"
-      },
-      {
-        "text": "Reinstalling the app",
-        "id": "reinstalling"
-      }
-    ]
-  },
-  {
     "title": "Authentication Errors",
     "url": "/troubleshooting/auth-errors/",
     "section": "Troubleshooting",
@@ -761,8 +703,8 @@ var SEARCH_INDEX = [
     "keywords": "",
     "headings": [
       {
-        "text": "Checklist",
-        "id": "checklist"
+        "text": "What to check",
+        "id": "what-to-check"
       },
       {
         "text": "How fast it recovers",

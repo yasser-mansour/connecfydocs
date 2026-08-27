@@ -65,7 +65,6 @@
   <ul>
     <li><strong>Header format</strong> — must be exactly <code>Authorization: Bearer YOUR_KEY</code>, one space after <code>Bearer</code>, the raw 64-character key with no surrounding quotes.</li>
     <li><strong>Was it revoked?</strong> Check Dashboard → API Keys — a revoked key fails the same way as a wrong one, with no distinct error.</li>
-    <li><strong>Right kind of key?</strong> An API key and an Android device token are different credential types — see <a href="../../api/authentication/">Authentication</a>. A device token in the <code>Authorization</code> header, or an API key in <code>X-Device-Token</code>, both fail as an invalid key.</li>
     <li><strong>Copy-paste damage</strong> — a trailing newline or extra whitespace from copying out of a config file is a common invisible cause. Print the header your client is actually sending and check its length is exactly 64 characters.</li>
     <li><strong>Environment mismatch</strong> — confirm the key you're using belongs to the environment you're pointed at, if you keep separate keys per environment as recommended in <a href="../../security/">API Key Security &amp; Best Practices</a>.</li>
   </ul>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Introduction — Connecfy Documentation</title>
-<meta name="description" content="Connecfy is an API and infrastructure layer for sending and receiving SMS through SIM cards installed in connected Android gateways. This page explains the real architecture.">
+<meta name="description" content="Connecfy is an API and infrastructure layer for sending and receiving SMS through connected SIM gateways. This page explains the real architecture.">
 <link rel="canonical" href="https://docs.connecfy.com/">
 <meta property="og:title" content="Introduction — Connecfy Documentation">
 <meta property="og:description" content="How Connecfy actually works: your app, the API, the gateway infrastructure, and the SIM that sends the message.">
@@ -57,7 +57,7 @@
 <main class="content" id="main-content">
 
   <h1>Introduction</h1>
-  <p class="lead">Connecfy is an API and infrastructure layer that sends and receives SMS through real SIM cards installed in Android phones you or Connecfy connect as gateways. There is no telecom-grade SMPP connection or carrier aggregator underneath — the SIM in a phone is the sending mechanism, and Connecfy is the queue, routing, and API in front of it.</p>
+  <p class="lead">Connecfy is an API and infrastructure layer that sends and receives SMS through real SIM cards connected to your account as gateways. There is no telecom-grade SMPP connection or carrier aggregator underneath — the SIM is the sending mechanism, and Connecfy is the queue, routing, and API in front of it.</p>
 
   <h2 id="architecture">Architecture</h2>
   <p>A message you send through the API takes this path:</p>
@@ -72,15 +72,14 @@
 <span class="node">Connecfy infrastructure</span> — holds the message until the right gateway polls for work<br>
 &nbsp;&nbsp;<span class="arrow">│</span> polled roughly every 20 seconds<br>
 &nbsp;&nbsp;<span class="arrow">▼</span><br>
-<span class="node">Gateway</span> — the Connecfy Android app running on a phone, holding the SIM<br>
-&nbsp;&nbsp;<span class="arrow">│</span> Android's SmsManager<br>
+<span class="node">Gateway</span> — Connecfy's connection to the SIM<br>
 &nbsp;&nbsp;<span class="arrow">▼</span><br>
 <span class="node">SIM</span> → <span class="node">Mobile network</span> → <span class="node">Recipient</span>
   </div>
 
-  <p>Nothing in that chain is push-based. The gateway app polls for outbound work and reports results back the same way — there's no persistent socket or carrier webhook. That's a deliberate tradeoff of the SIM-gateway model: it works with any prepaid or postpaid SIM in any country Android runs in, at the cost of a queue-and-poll latency of up to about 20 seconds instead of true real-time dispatch.</p>
+  <p>Nothing in that chain is push-based. The gateway polls for outbound work and reports results back the same way — there's no persistent socket or carrier webhook. That's a deliberate tradeoff of the SIM-gateway model: it works with any prepaid or postpaid SIM, in any country, at the cost of a queue-and-poll latency of up to about 20 seconds instead of true real-time dispatch.</p>
 
-  <p>Receiving works in reverse: a text arrives on the SIM, the Android app picks it up via <code>SmsReceiver</code>, and reports it to Connecfy on its next check-in. It shows up wherever your account reads messages — the dashboard today; see <a href="sms/receiving/">Receiving SMS</a> for the one real limitation on this path.</p>
+  <p>Receiving works in reverse: a text arrives on the SIM, the gateway picks it up and reports it to Connecfy on its next check-in. It shows up wherever your account reads messages — the dashboard, or your own integration via <a href="api/receive-sms/">the API</a>.</p>
 
   <h2 id="concepts">The five things that matter</h2>
   <dl class="deflist">
@@ -90,11 +89,11 @@
     </div>
     <div class="def-item">
       <dt>SIM (device)</dt>
-      <dd>A physical SIM card in an Android phone running the Connecfy app, paired to your account. This is the thing that actually transmits — see <a href="sim-cards/">SIM Cards</a>. If your account has none paired, sends are auto-routed to Connecfy's own shared pool so you can start before buying hardware.</dd>
+      <dd>A physical SIM card connected to your account as a gateway. This is the thing that actually transmits — see <a href="sim-cards/">SIM Cards</a>. If your account has none connected, sends are auto-routed to Connecfy's own shared pool so you can start before setting one up.</dd>
     </div>
     <div class="def-item">
       <dt>Gateway</dt>
-      <dd>The Connecfy Android app itself — the software that polls for work, drives the SIM, and reports status back. "SIM" and "gateway" are often used interchangeably in these docs; the SIM is the resource, the gateway is the software making it usable remotely.</dd>
+      <dd>Connecfy's connection to a SIM — the thing that polls for work, drives the SIM, and reports status back. "SIM" and "gateway" are often used interchangeably in these docs; the SIM is the resource, the gateway is what makes it usable remotely.</dd>
     </div>
     <div class="def-item">
       <dt>API key</dt>

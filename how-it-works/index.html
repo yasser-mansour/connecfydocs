@@ -60,7 +60,7 @@
   <p class="lead">The short version: there is no persistent connection between Connecfy and your phones. Every gateway asks for work on a timer. Understanding that one fact explains almost everything about Connecfy's timing and failure behavior.</p>
 
   <h2 id="polling-not-push">Polling, not push</h2>
-  <p>When your app calls <a href="../api/send-sms/"><code>POST /api/v1/sms/send/</code></a>, the message is written to the queue with status <code>queued</code> and the request returns immediately — nothing is sent yet. The gateway app on the target SIM's phone polls Connecfy roughly <strong>every 20 seconds</strong> asking "anything for me?" That poll is the only moment a queued message can move. There's no SMPP session, no push channel, no way to shortcut this — the average time from API call to a phone picking up the message is about 10 seconds, worst case just under 20.</p>
+  <p>When your app calls <a href="../api/send-sms/"><code>POST /api/v1/sms/send/</code></a>, the message is written to the queue with status <code>queued</code> and the request returns immediately — nothing is sent yet. The gateway behind the target SIM polls Connecfy roughly <strong>every 20 seconds</strong> asking "anything for me?" That poll is the only moment a queued message can move. There's no SMPP session, no push channel, no way to shortcut this — the average time from API call to a message being picked up is about 10 seconds, worst case just under 20.</p>
 
   <p>A phone reports its own health the same way: a heartbeat call roughly every <strong>15 seconds</strong> carrying battery level and signal strength. If 45 seconds pass with no heartbeat, the dashboard marks that SIM offline — not because Connecfy detected a disconnect event, but because it stopped hearing from it.</p>
 
@@ -79,7 +79,7 @@
   <p>If your account has no SIM of its own, sends are routed automatically to Connecfy's shared platform pool — the same polling and claiming mechanism, just against phones Connecfy operates rather than yours. This exists so you can integrate and test immediately; most accounts running real volume connect their own SIM for control over the sending number and dedicated throughput. See <a href="../sim-cards/">SIM Cards</a>.</p>
 
   <h2 id="receiving-in-reverse">Receiving works the same way, in reverse</h2>
-  <p>An SMS arriving on a paired SIM is picked up by the Android app locally and reported to Connecfy on its next check-in — there's no separate "inbound poll," it rides the same heartbeat cycle. See <a href="../sms/receiving/">Receiving SMS</a> for what's implemented today and its one real limitation.</p>
+  <p>An SMS arriving on a connected SIM is picked up locally and reported to Connecfy on the gateway's next check-in — there's no separate "inbound poll," it rides the same heartbeat cycle. See <a href="../sms/receiving/">Receiving SMS</a> for what's implemented today and its one real limitation.</p>
 
   <div id="page-nav-mount" class="page-nav"></div>
 

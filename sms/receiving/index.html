@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Receiving SMS — Connecfy Documentation</title>
-<meta name="description" content="How to turn on inbound SMS, what Android requires, how a received text reaches Connecfy, duplicate handling, and the one real limitation today.">
+<meta name="description" content="How to turn on inbound SMS, how a received text reaches Connecfy, duplicate handling, and the one real limitation today.">
 <link rel="canonical" href="https://docs.connecfy.com/sms/receiving/">
 <meta property="og:title" content="Receiving SMS — Connecfy Documentation">
-<meta property="og:description" content="How to turn on inbound SMS, what Android requires, how a received text reaches Connecfy, duplicate handling, and the one real limitation today.">
+<meta property="og:description" content="How to turn on inbound SMS, how a received text reaches Connecfy, duplicate handling, and the one real limitation today.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://docs.connecfy.com/sms/receiving/">
 <meta name="theme-color" content="#1D4E9B">
@@ -60,13 +60,10 @@
   <p class="lead">Any paired SIM can receive as well as send. It's off by default per account and turning it on never changes how sending behaves.</p>
 
   <h2 id="enabling">Enabling it</h2>
-  <p>Dashboard → <strong>Settings → Messaging → Receive incoming SMS</strong>. This is an account-level switch, not per-SIM — every SIM on the account starts reporting inbound texts once it's on.</p>
-
-  <h2 id="requirements">Android requirements</h2>
-  <p>Nothing beyond what pairing already needs. The Connecfy app must be installed, paired, and running with its normal SMS permissions granted — the same permissions it needs to send. There's no separate inbound-specific permission or setup step on the phone; the toggle lives entirely on the account side.</p>
+  <p>Dashboard → <strong>Settings → Messaging → Receive incoming SMS</strong>. This is an account-level switch, not per-SIM — every SIM on the account starts reporting inbound texts once it's on. Nothing further to set up — no separate permission or configuration step beyond having a SIM connected.</p>
 
   <h2 id="how-it-arrives">How a text reaches Connecfy</h2>
-  <p>The Android app receives the SMS locally via the platform's standard SMS broadcast, then reports it to Connecfy using the same device-authenticated connection every paired SIM already has open for polling and heartbeats — there's no extra channel to configure. If receiving is off for the account, the report is accepted but discarded rather than rejected, so an app that doesn't separately track the setting locally never sees an error either way.</p>
+  <p>The gateway picks up the SMS as it arrives, then reports it to Connecfy over the same connection every paired SIM already has open — there's no extra channel to configure. If receiving is off for the account, the report is accepted but discarded rather than rejected, so an integration that doesn't separately track the setting never sees an error either way.</p>
 
   <h2 id="representation">How a received message looks</h2>
   <div class="code-block">
@@ -83,10 +80,10 @@
   <p><code>from_number</code> is whoever texted the SIM; <code>to_number</code> is the SIM's own number, when the phone has reported one. It shows up in the same conversation thread as anything sent to or received from that same number — see <a href="../conversations/">Conversations</a>.</p>
 
   <h2 id="duplicates">Duplicate handling</h2>
-  <p>The Android app can tag a report with a <code>client_message_id</code> it generates locally. If the same id arrives twice — a retried upload after a dropped response, for instance — Connecfy returns the original record instead of creating a second one. Reports sent without an id are recorded as-is, with no de-duplication, since there's nothing to match against.</p>
+  <p>Each report can carry a <code>client_message_id</code> generated at the point of receipt. If the same id arrives twice — a retried upload after a dropped response, for instance — Connecfy returns the original record instead of creating a second one. Reports sent without an id are recorded as-is, with no de-duplication, since there's nothing to match against.</p>
 
   <h2 id="retry-behavior">Retry behavior</h2>
-  <p>If reporting a received text fails (the phone is briefly offline, for instance), the app holds it in a local queue and retries on its next check-in rather than dropping it. This is implemented and included in the current app build; it has not yet been exercised under a real sustained loss-of-connectivity test on a physical device, so treat "survives a long offline stretch" as the intent rather than a fully field-verified guarantee.</p>
+  <p>If reporting a received text fails (a brief connectivity drop, for instance), it's held and retried on the next check-in rather than dropped. This is implemented; it has not yet been exercised under a real sustained loss-of-connectivity test, so treat "survives a long offline stretch" as the intent rather than a fully field-verified guarantee.</p>
 
   <h2 id="api-access">Reading received messages from your own code</h2>
   <p><code>GET /api/v1/sms/received/</code> — the same authenticated API key as sending, paginated and filterable, with a cursor for a reliable sync loop that never re-shows or skips a message. Full reference: <a href="../../api/receive-sms/">Receiving SMS API</a>.</p>

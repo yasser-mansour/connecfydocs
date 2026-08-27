@@ -18,8 +18,7 @@ var CONNECFY_NAV = [
   { section: "SIM Cards", items: [
     { title: "SIM Cards",              url: "/sim-cards/" },
     { title: "SIM Status",             url: "/sim-cards/status/" },
-    { title: "Multiple SIMs",          url: "/sim-cards/multiple/" },
-    { title: "Gateway & Connectivity", url: "/sim-cards/gateway/" }
+    { title: "Multiple SIMs",          url: "/sim-cards/multiple/" }
   ]},
   { section: "API", items: [
     { title: "Authentication",     url: "/api/authentication/" },
@@ -46,7 +45,6 @@ var CONNECFY_NAV = [
     { title: "SIM Offline",            url: "/troubleshooting/sim-offline/" },
     { title: "SMS Stuck in Queue",     url: "/troubleshooting/stuck-queue/" },
     { title: "Authentication Errors",  url: "/troubleshooting/auth-errors/" },
-    { title: "Android Connectivity",   url: "/troubleshooting/android-connectivity/" },
     { title: "Common Errors",          url: "/troubleshooting/common-errors/" }
   ]},
   { section: "Changelog", items: [

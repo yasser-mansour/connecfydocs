@@ -66,19 +66,15 @@
     </div>
     <div class="def-item">
       <dt>SIM</dt>
-      <dd>The customer-facing name for what the system models internally as a <strong>Device</strong>: a physical SIM card in an Android phone, paired to an account, identified by a permanent token issued at pairing time. A SIM has a name (renameable via an alias), a phone number (as reported by the Android app), and a live <code>online</code>/<code>offline</code> status. See <a href="../sim-cards/">SIM Cards</a>.</dd>
+      <dd>The customer-facing name for what the system models internally as a <strong>Device</strong>: a physical SIM card connected to an account, identified by a permanent id. A SIM has a name (renameable via an alias), a phone number, and a live <code>online</code>/<code>offline</code> status. See <a href="../sim-cards/">SIM Cards</a>.</dd>
     </div>
     <div class="def-item">
       <dt>Gateway</dt>
-      <dd>The Connecfy Android app running on a SIM's phone. It's the thing that actually polls for work, calls Android's SmsManager to send, and reports incoming texts. In casual usage "SIM" and "gateway" mean the same connected phone; "gateway" emphasizes the software, "SIM" the resource it exposes.</dd>
+      <dd>Connecfy's connection to a SIM — the thing that actually polls for work, sends, and reports incoming texts. In casual usage "SIM" and "gateway" mean the same connected resource; "gateway" emphasizes the connection, "SIM" the resource it exposes.</dd>
     </div>
     <div class="def-item">
       <dt>Platform pool</dt>
-      <dd>SIMs owned and operated by Connecfy rather than a customer. An account with no SIMs of its own has its sends routed here automatically, so integration can start before any hardware is connected.</dd>
-    </div>
-    <div class="def-item">
-      <dt>Registration code</dt>
-      <dd>A one-time, 10-minute code (shown as text and as a QR image) generated from the dashboard's "Add device" screen. It's the only credential a phone needs to pair — scanning or typing it into the Android app is what creates the SIM record and issues its permanent token.</dd>
+      <dd>SIMs owned and operated by Connecfy rather than a customer. An account with no SIMs of its own has its sends routed here automatically, so integration can start before connecting one.</dd>
     </div>
     <div class="def-item">
       <dt>API key</dt>

@@ -67,7 +67,7 @@
     <thead><tr><th>Status</th><th>Meaning</th></tr></thead>
     <tbody>
       <tr><td><span class="status-chip st-queued">queued</span></td><td>Written to the queue. Waiting for the owning SIM's next poll.</td></tr>
-      <tr><td><span class="status-chip st-sending">sending</span></td><td>A SIM has claimed it and is handing it to Android's SmsManager.</td></tr>
+      <tr><td><span class="status-chip st-sending">sending</span></td><td>A SIM has claimed it and is transmitting it.</td></tr>
       <tr><td><span class="status-chip st-sent">sent</span></td><td>The phone's radio confirmed transmission to the carrier.</td></tr>
       <tr><td><span class="status-chip st-delivered">delivered</span></td><td>A delivery receipt came back from the recipient's carrier network.</td></tr>
       <tr><td><span class="status-chip st-failed">failed</span></td><td>Every retry was used. See below for what leads here.</td></tr>
@@ -82,7 +82,7 @@
   <h3 id="how-failed-happens">How a message reaches <code>failed</code></h3>
   <p>Two distinct paths lead here:</p>
   <ul>
-    <li><strong>The phone tried and couldn't.</strong> Android's SmsManager reported an error (no signal, malformed number, carrier rejection) and the SIM reports that back directly.</li>
+    <li><strong>The SIM tried and couldn't.</strong> A transmission error (no signal, malformed number, carrier rejection) was reported back directly.</li>
     <li><strong>The phone went silent.</strong> A SIM that claims a message and then never reports back — killed process, dead battery, SIM pulled — leaves that message in <code>sending</code>. Connecfy notices this lazily (the next time any of that account's SIMs polls for work) once <strong>3 minutes</strong> pass with no report, and puts the message back in the queue for another SIM to try. This happens up to <strong>3 times</strong> total before the message is marked <code>failed</code> with reason "Delivery timeout."</li>
   </ul>
 

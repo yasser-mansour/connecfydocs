@@ -88,12 +88,8 @@
 { <span class="tok-key">"error"</span>: <span class="tok-str">"Invalid or inactive API key."</span>, <span class="tok-key">"code"</span>: <span class="tok-str">"auth_invalid_key"</span> }</code></pre>
   </div>
 
-  <h2 id="other-auth-schemes">Not the same as device or dashboard auth</h2>
-  <p>Two other, unrelated schemes exist elsewhere in Connecfy and are mentioned here only so you don't mix them up:</p>
-  <ul>
-    <li>The dashboard itself uses ordinary session cookies — nothing you'd call from code.</li>
-    <li>The Connecfy Android app authenticates as a <em>device</em>, with a token issued at pairing, via an <code>X-Device-Token</code> header. Device tokens can't be used as API keys and vice versa — they're deliberately separate credential spaces.</li>
-  </ul>
+  <h2 id="other-auth-schemes">Not the same as your dashboard login</h2>
+  <p>The dashboard itself uses ordinary session cookies when you're logged in through a browser — nothing you'd call from code, and not interchangeable with an API key.</p>
 
   <div id="page-nav-mount" class="page-nav"></div>
 

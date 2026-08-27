@@ -84,24 +84,8 @@
     </table>
   </div>
 
-  <h2 id="device">Device-facing — device token</h2>
-  <p style="font-size:13.5px;color:var(--ink-2);margin-top:-8px">What the Connecfy Android app itself calls, authenticated with <code>X-Device-Token</code> issued at pairing. Documented for transparency — an API key cannot call these, and there's no reason your own server-side integration would need to.</p>
-  <div class="table-wrap">
-    <table class="param-table">
-      <thead><tr><th>Method</th><th>Path</th><th>Description</th></tr></thead>
-      <tbody>
-        <tr><td><span class="method method-post">POST</span></td><td><code>/api/devices/register/</code></td><td>Pair a new SIM using a one-time code from the dashboard</td></tr>
-        <tr><td><span class="method method-get">GET</span></td><td><code>/api/devices/&lt;id&gt;/tasks/</code></td><td>Poll for queued outbound work (~20s cycle, up to 50 per call)</td></tr>
-        <tr><td><span class="method method-post">POST</span></td><td><code>/api/devices/&lt;id&gt;/heartbeat/</code></td><td>Presence signal (~15s cycle), carries battery/signal</td></tr>
-        <tr><td><span class="method method-post">POST</span></td><td><code>/api/sms/&lt;id&gt;/status/</code></td><td>Report a send result — the path the shipping app actually uses</td></tr>
-        <tr><td><span class="method method-post">POST</span></td><td><code>/api/v1/device/update-status/</code></td><td>An equivalent status-report endpoint against the same data — present for completeness, not the one the current app build calls</td></tr>
-        <tr><td><span class="method method-post">POST</span></td><td><code>/api/sms/incoming/</code></td><td><a href="../api/receive-sms/">Report a received SMS</a> — no-ops if receiving is off for the account</td></tr>
-      </tbody>
-    </table>
-  </div>
-
   <h2 id="versioning">Versioning</h2>
-  <p>There is one version, v1. Endpoints outside the <code>/api/v1/</code> prefix (<code>/api/devices/…</code>, <code>/api/sms/…</code>, <code>/api/external/send/</code>) predate the versioned namespace and remain unversioned — nothing about that layout is scheduled to change, but if a v2 is introduced, it will live alongside v1 rather than replacing it outright.</p>
+  <p>There is one version, v1. <code>/api/external/send/</code> predates the versioned namespace and remains unversioned — nothing about that is scheduled to change, but if a v2 is introduced, it will live alongside v1 rather than replacing it outright.</p>
 
   <div id="page-nav-mount" class="page-nav"></div>
 

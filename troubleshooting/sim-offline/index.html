@@ -59,16 +59,15 @@
   <h1>SIM Offline</h1>
   <p class="lead">A SIM shows offline when Connecfy hasn't heard a heartbeat from it in more than 45 seconds. It's an inference from silence, not a push notification of a disconnect event — see <a href="../../sim-cards/status/">SIM Status</a> for the full mechanism.</p>
 
-  <h2 id="checklist">Checklist</h2>
+  <h2 id="what-to-check">What to check</h2>
+  <p>From the API side, an offline SIM isn't something your integration fixes directly — it's a connectivity issue on the gateway itself. If a SIM you expect to be online is showing offline:</p>
   <ul>
-    <li><strong>Is the Connecfy app actually running?</strong> Android can kill background apps aggressively on some manufacturers. Open the app and confirm its foreground-service notification is present.</li>
-    <li><strong>Battery optimization</strong> — confirm Connecfy is exempted from your phone's battery optimization / "sleeping apps" list. This is the single most common cause of a SIM that was working and silently stopped.</li>
-    <li><strong>Network connectivity</strong> — the phone needs mobile data or Wi-Fi reaching the internet; having SIM signal for calls/texts isn't the same as having a data path for the app's own HTTPS calls.</li>
-    <li><strong>App and Android version</strong> — check the device page for the last reported versions; a very old app build may be worth reinstalling.</li>
+    <li>Confirm on the device page that a heartbeat has actually stopped, rather than assuming from a single stale read.</li>
+    <li>If it's been offline for more than a few minutes, that's worth flagging to whoever manages that SIM — a connectivity issue on their end, not something recoverable from the API.</li>
   </ul>
 
   <h2 id="how-fast">How fast it recovers</h2>
-  <p>Nothing to re-pair or reset. The moment the app can reach the network again, its next heartbeat tick (within ~15 seconds) reports in and the dashboard flips back to online on its next read. If it's been more than a few minutes with the phone confirmed on and connected, that points to the app itself no longer running rather than a transient network blip.</p>
+  <p>Nothing to re-pair or reset from your side. The moment the gateway can reach the network again, its next heartbeat (within ~15 seconds) reports in and the SIM flips back to online on its next read — no action needed once connectivity is restored.</p>
 
   <h2 id="messages-while-offline">What happens to messages queued while it's offline</h2>
   <p>They wait. Nothing is dropped or reassigned just because a SIM missed some heartbeats — see <a href="../stuck-queue/">SMS Stuck in Queue</a> if a message stays unclaimed longer than expected after the SIM comes back.</p>
