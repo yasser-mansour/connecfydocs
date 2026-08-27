@@ -67,6 +67,7 @@
         <tr><td><code>POST /api/v1/sms/send/</code></td><td>120 / minute</td></tr>
         <tr><td><code>POST /api/sms/send/</code> <span style="color:var(--ink-3)">(dashboard)</span></td><td>120 / minute</td></tr>
         <tr><td><code>POST /api/external/send/</code></td><td>120 / minute</td></tr>
+        <tr><td><code>GET /api/v1/sms/received/</code></td><td>120 / minute</td></tr>
         <tr><td><code>GET /api/devices/&lt;id&gt;/tasks/</code> <span style="color:var(--ink-3)">(gateway polling)</span></td><td>60 / minute</td></tr>
         <tr><td><code>GET /api/v1/sms/&lt;id&gt;/</code></td><td>Not currently rate-limited</td></tr>
         <tr><td><code>GET /api/v1/account/stats/</code></td><td>Not currently rate-limited</td></tr>
@@ -87,6 +88,7 @@
     <li>On <code>429</code>, wait at least the <code>Retry-After</code> value before retrying — don't retry immediately in a loop.</li>
     <li>For status polling against <code>GET /api/v1/sms/&lt;id&gt;/</code>, poll no faster than every 15–20 seconds per message — that's the fastest a status could plausibly have changed, since it's gated by the same ~20-second device poll described in <a href="../../how-it-works/">How Connecfy Works</a>. Polling faster just adds load without new information.</li>
     <li>For bulk sending, 120/minute on <code>v1/sms/send/</code> is the practical ceiling per account regardless of how many SIMs you have — pace a large batch to that rate rather than firing it all at once and handling the resulting 429s.</li>
+    <li>For an inbound sync loop against <code>GET /api/v1/sms/received/</code>, polling every 15–30 seconds is more than enough for near-real-time delivery and stays well under the limit even with a handful of parallel integrations sharing one key.</li>
   </ul>
   <p>More on building this correctly: <a href="../../guides/reliable-integrations/">Building Reliable Integrations</a>.</p>
 

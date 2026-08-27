@@ -60,6 +60,15 @@
   <p class="lead">This changelog starts here rather than with a reconstructed history — entries before this point aren't tracked with enough confidence to document accurately.</p>
 
   <div class="changelog-entry">
+    <div class="changelog-date">2026-08-27</div>
+    <h2>Inbound SMS retrieval API</h2>
+    <p><span class="change-tag tag-added">Added</span><code>GET /api/v1/sms/received/</code> — clients can now retrieve, filter, and incrementally sync received messages through the API, closing the loop for integrations that need to react to an inbound reply, not just send. See <a href="../api/receive-sms/">Receiving SMS API</a>.</p>
+    <p><span class="change-tag tag-added">Added</span>A <code>next_cursor</code> on that endpoint's response for a reliable poll loop that can't skip or duplicate a message even under concurrent inserts — see <a href="../api/receive-sms/#sync">Incremental sync</a>.</p>
+    <p><span class="change-tag tag-added">Added</span><code>device_name</code> on each received message, for showing which SIM a message came in on without a second lookup.</p>
+    <p><span class="change-tag tag-fixed">Fixed</span>The two device status-update endpoints could previously be called with the id of one of that device's own <em>inbound</em> messages, since neither checked message direction. Both now reject that explicitly (404, same as an unrecognized id) — a received message's fields are now guaranteed immutable once created, not just true in practice.</p>
+  </div>
+
+  <div class="changelog-entry">
     <div class="changelog-date">2026-08-26</div>
     <h2>Inbound SMS</h2>
     <p><span class="change-tag tag-added">Added</span>Receiving SMS is now supported, off by default per account. Turn it on in Settings → Messaging. See <a href="../sms/receiving/">Receiving SMS</a>.</p>

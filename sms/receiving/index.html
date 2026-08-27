@@ -88,8 +88,11 @@
   <h2 id="retry-behavior">Retry behavior</h2>
   <p>If reporting a received text fails (the phone is briefly offline, for instance), the app holds it in a local queue and retries on its next check-in rather than dropping it. This is implemented and included in the current app build; it has not yet been exercised under a real sustained loss-of-connectivity test on a physical device, so treat "survives a long offline stretch" as the intent rather than a fully field-verified guarantee.</p>
 
+  <h2 id="api-access">Reading received messages from your own code</h2>
+  <p><code>GET /api/v1/sms/received/</code> — the same authenticated API key as sending, paginated and filterable, with a cursor for a reliable sync loop that never re-shows or skips a message. Full reference: <a href="../../api/receive-sms/">Receiving SMS API</a>.</p>
+
   <div class="callout limitation">
-    <p><strong class="callout-label">Current limitation</strong>There is no API endpoint or webhook yet to fetch received messages programmatically, or to be notified when one arrives. Inbound SMS is dashboard-only today. If your integration needs to react to incoming messages automatically, that's not something to build against yet — talk to Connecfy about your use case first.</p>
+    <p><strong class="callout-label">Current limitation</strong>There's no webhook or push notification yet — reacting to a new message means polling the API above rather than being notified the instant one arrives. If your integration genuinely needs push delivery, that's not built yet — talk to Connecfy about your use case first.</p>
   </div>
 
   <div id="page-nav-mount" class="page-nav"></div>

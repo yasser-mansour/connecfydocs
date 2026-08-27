@@ -136,20 +136,60 @@ var SEARCH_INDEX = [
     "title": "Receiving SMS API",
     "url": "/api/receive-sms/",
     "section": "API",
-    "excerpt": "There is currently no customer-facing API to fetch or be notified of received messages. This page explains exactly what exists today and what doesn't.",
+    "excerpt": "Complete production reference for GET /api/v1/sms/received/: every response field with its type and stability guarantee, pagination and cursor-based incremental sync, timestamp format, and whether a returned message can ever change.",
     "keywords": "",
     "headings": [
       {
-        "text": "What actually happens",
-        "id": "what-exists"
+        "text": "Authentication",
+        "id": "auth"
       },
       {
-        "text": "Where you can actually read received messages today",
-        "id": "where-to-read-it"
+        "text": "Query parameters",
+        "id": "parameters"
       },
       {
-        "text": "If your integration needs to react to inbound messages",
-        "id": "if-you-need-this"
+        "text": "Response schema",
+        "id": "response-schema"
+      },
+      {
+        "text": "Can a returned message ever change?",
+        "id": "mutability"
+      },
+      {
+        "text": "Timestamp format",
+        "id": "timestamps"
+      },
+      {
+        "text": "Ordering",
+        "id": "ordering"
+      },
+      {
+        "text": "Example request",
+        "id": "example"
+      },
+      {
+        "text": "Example response",
+        "id": "response"
+      },
+      {
+        "text": "Incremental sync",
+        "id": "sync"
+      },
+      {
+        "text": "Duplicate protection",
+        "id": "duplicates"
+      },
+      {
+        "text": "Associating a message with a SIM (and, in turn, an organization)",
+        "id": "associating"
+      },
+      {
+        "text": "Errors",
+        "id": "errors"
+      },
+      {
+        "text": "Backward compatibility",
+        "id": "compatibility"
       }
     ]
   },
@@ -623,6 +663,10 @@ var SEARCH_INDEX = [
       {
         "text": "Retry behavior",
         "id": "retry-behavior"
+      },
+      {
+        "text": "Reading received messages from your own code",
+        "id": "api-access"
       }
     ]
   },

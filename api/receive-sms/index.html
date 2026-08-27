@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Receiving SMS API — Connecfy Documentation</title>
-<meta name="description" content="There is currently no customer-facing API to fetch or be notified of received messages. This page explains exactly what exists today and what doesn't.">
+<meta name="description" content="Complete production reference for GET /api/v1/sms/received/: every response field with its type and stability guarantee, pagination and cursor-based incremental sync, timestamp format, and whether a returned message can ever change.">
 <link rel="canonical" href="https://docs.connecfy.com/api/receive-sms/">
 <meta property="og:title" content="Receiving SMS API — Connecfy Documentation">
-<meta property="og:description" content="There is currently no customer-facing API to fetch or be notified of received messages. This page explains exactly what exists today and what doesn't.">
+<meta property="og:description" content="Complete production reference for GET /api/v1/sms/received/: every response field with its type and stability guarantee, pagination and cursor-based incremental sync, timestamp format, and whether a returned message can ever change.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://docs.connecfy.com/api/receive-sms/">
 <meta name="theme-color" content="#1D4E9B">
@@ -57,20 +57,183 @@
 <main class="content" id="main-content">
 
   <h1>Receiving SMS API</h1>
-  <div class="callout limitation">
-    <p><strong class="callout-label">Read this first</strong>There is no API endpoint your server can call to fetch received messages, and no webhook to be notified when one arrives. If you came here looking for either, they don't exist yet — the rest of this page explains the actual mechanism and where the boundary is.</p>
+  <p class="lead">Reads the same inbound messages the dashboard shows under <a href="../../sms/conversations/">Conversations</a> — this isn't a second inbox, it's an API in front of the same rows. This page is the complete contract: every field, its guarantees, and how to sync reliably.</p>
+
+  <div class="endpoint-bar"><span class="method method-get">GET</span>/api/v1/sms/received/</div>
+
+  <h2 id="auth">Authentication</h2>
+  <p>Same as every other v1 endpoint, including sending: <code>Authorization: Bearer YOUR_API_KEY</code>, a key generated from <a href="https://www.connecfy.com/api-keys/">the dashboard's API Keys page</a>. There's no separate credential type for reading inbound messages, and no separate scope to request — a key that can send can read what its own SIMs received. See <a href="../authentication/">Authentication</a>.</p>
+  <p>Every result is implicitly scoped to whichever account the key belongs to. If you integrate one Connecfy account per organization (for example, one account per school), a key never needs an explicit "school id" parameter — the key itself is the boundary, enforced server-side, not by anything the caller passes.</p>
+
+  <h2 id="parameters">Query parameters</h2>
+  <p style="font-size:13.5px;color:var(--ink-2);margin-top:-8px">All optional. Omit everything for "give me everything, newest first."</p>
+  <div class="table-wrap">
+    <table class="param-table">
+      <thead><tr><th>Parameter</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td><code>from</code></td><td>string</td><td>Only messages from this sender number, exact match.</td></tr>
+        <tr><td><code>to</code></td><td>string</td><td>Only messages received on this SIM's number, exact match.</td></tr>
+        <tr><td><code>device_id</code></td><td>UUID</td><td>Only messages received on this specific SIM — the same id returned as <code>device_id</code> below.</td></tr>
+        <tr><td><code>since</code></td><td>ISO 8601</td><td>Only messages received at or after this time. A simple filter — see <a href="#sync">Incremental sync</a> for the gap-proof mechanism.</td></tr>
+        <tr><td><code>date_to</code></td><td>ISO 8601</td><td>Only messages received at or before this time.</td></tr>
+        <tr><td><code>cursor</code></td><td>opaque string</td><td>Resume exactly from a previous response's <code>next_cursor</code>. This is the reliable incremental-sync mechanism — see below.</td></tr>
+        <tr><td><code>page</code>, <code>page_size</code></td><td>integer</td><td>Standard offset paging for casual browsing. <code>page_size</code> caps at 200, defaults to 50.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:13.5px;color:var(--ink-2)">There's no <code>after_id</code>. Message ids are random UUIDs, not sequential integers — there's no meaningful "after this id" ordering to seek from directly. <code>cursor</code> is what replaces it: internally it's built from <em>(received_at, id)</em> together, which gives a fully deterministic order without requiring ids to be sequential.</p>
+
+  <h2 id="response-schema">Response schema</h2>
+  <p>The envelope:</p>
+  <div class="table-wrap">
+    <table class="param-table">
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td><code>count</code></td><td>integer</td><td>Total messages matching your filters — not just this page.</td></tr>
+        <tr><td><code>next</code></td><td>string or <code>null</code></td><td>Ready-to-use URL for the next <code>page</code>. <code>null</code> on the last page.</td></tr>
+        <tr><td><code>previous</code></td><td>string or <code>null</code></td><td>Ready-to-use URL for the previous <code>page</code>.</td></tr>
+        <tr><td><code>next_cursor</code></td><td>string or <code>null</code></td><td>Opaque token for the sync mechanism — see <a href="#sync">Incremental sync</a>. <code>null</code> only when there are zero results in this response.</td></tr>
+        <tr><td><code>results</code></td><td>array</td><td>The messages themselves — schema below.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Each object in <code>results</code>:</p>
+  <div class="table-wrap">
+    <table class="param-table">
+      <thead><tr><th>Field</th><th>Type</th><th>Can it change later?</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td><code>message_id</code></td><td>UUID string</td><td>No — permanent</td><td>Unique, permanent identifier for this message. Never reused, never reassigned. This is your deduplication key — see <a href="#sync">Incremental sync</a>.</td></tr>
+        <tr><td><code>direction</code></td><td>string</td><td>No</td><td>Always <code>"inbound"</code> on this endpoint.</td></tr>
+        <tr><td><code>from_number</code></td><td>string</td><td>No</td><td>The external sender's number, as reported by the SIM.</td></tr>
+        <tr><td><code>to</code></td><td>string</td><td>No</td><td>The receiving SIM's own number, when the Android app has been able to report it. Can be <code>""</code> (empty string, never <code>null</code>) if the phone hasn't reported its own number — don't treat that as an error.</td></tr>
+        <tr><td><code>message</code></td><td>string</td><td>No</td><td>The message body. Can be an empty string; never <code>null</code>.</td></tr>
+        <tr><td><code>status</code></td><td>string</td><td>No — fixed</td><td>Always <code>"received"</code> here. Inbound messages have no further status lifecycle the way outbound ones do.</td></tr>
+        <tr><td><code>device_id</code></td><td>UUID string</td><td>No — permanent</td><td>Permanent identifier for the SIM/gateway that received it. <strong>This is the stable field to associate a message with a specific SIM</strong> — combined with the account your API key belongs to, that's the message's full "which school, which SIM" association, with no extra parameter needed.</td></tr>
+        <tr><td><code>device_name</code></td><td>string or <code>null</code></td><td>Yes — cosmetic only</td><td>The SIM's current display name. Unlike <code>device_id</code>, this reflects whatever the SIM is named <em>right now</em> — if it's renamed later, old messages will show the new name on a future fetch. Use it for display, never for correlation or deduplication.</td></tr>
+        <tr><td><code>received_at</code></td><td>ISO 8601 datetime</td><td>No</td><td>Exactly when Connecfy received the report from the Android app. This is what ordering and <code>cursor</code> are based on.</td></tr>
+        <tr><td><code>created_at</code></td><td>ISO 8601 datetime</td><td>No</td><td>When the database row was written — in practice the same instant as <code>received_at</code> or a few milliseconds later.</td></tr>
+      </tbody>
+    </table>
   </div>
 
-  <h2 id="what-exists">What actually happens</h2>
-  <p>When receiving is turned on for an account (see <a href="../../sms/receiving/">Receiving SMS</a>), the Connecfy Android app reports each text it receives to a device-authenticated endpoint — the same credential class the app uses for polling and heartbeats, not an API key. This is documented here for transparency about how the system works end to end, not because it's something your integration calls:</p>
-  <div class="endpoint-bar"><span class="method method-post">POST</span>/api/sms/incoming/</div>
-  <p style="font-size:13.5px;color:var(--ink-2)">Authenticated with <code>X-Device-Token</code>, issued at SIM pairing. An API key cannot call this endpoint, and a device token cannot be used in place of an API key elsewhere — they are deliberately separate credential spaces.</p>
+  <h2 id="mutability">Can a returned message ever change?</h2>
+  <p>With one narrow exception, no. Every field on a <code>results</code> object except <code>device_name</code> is fixed at the moment the message is created and never written to again — this isn't just convention, it's enforced: the two endpoints that update a message's delivery status are explicitly restricted to outbound messages only, so there's no code path anywhere that can modify an inbound row after ingestion. Fetching the same message twice, a hundred times, a year apart, returns identical field values every time.</p>
+  <p>The one exception is <code>device_name</code>, which is a live label, not a snapshot — if you rename the SIM in the dashboard, every message it ever received will show the new name on the next fetch. Don't key anything off it; use <code>device_id</code> for that.</p>
 
-  <h2 id="where-to-read-it">Where you can actually read received messages today</h2>
-  <p>The dashboard's <a href="../../sms/conversations/">Conversations</a> view. <code>GET /api/v1/account/stats/</code> does not currently break out inbound counts — see <a href="../rate-limits/">Rate Limits</a> for that endpoint's own detail. There is no <code>GET</code> endpoint that lists or filters received messages by API key today.</p>
+  <h2 id="timestamps">Timestamp format</h2>
+  <p>Every timestamp (<code>received_at</code>, <code>created_at</code>) is ISO 8601, always UTC, always with an explicit <code>Z</code> designator, at microsecond precision — e.g. <code>2026-08-27T09:48:26.576653Z</code>. Never local time, never omitted timezone. The format is fixed-width, so two timestamps can be compared correctly as plain strings without parsing them first.</p>
 
-  <h2 id="if-you-need-this">If your integration needs to react to inbound messages</h2>
-  <p>Don't build against a polling loop hitting an endpoint that doesn't exist. If automatic handling of incoming SMS is a requirement for your integration, that's a conversation to have with Connecfy directly before committing to an architecture — this is the one area of the product where the API genuinely doesn't cover the dashboard's own capability yet.</p>
+  <h2 id="ordering">Ordering</h2>
+  <p>Newest-first (<code>received_at</code> descending) by default — the same convention as every other list a Connecfy account looks at. The moment you supply <code>cursor</code>, ordering switches to oldest-of-the-unsynced-batch-first (ascending), since a forward sync loop only makes sense advancing in one direction. Both orders are fully deterministic, including for two messages that arrived in the same instant — ties are broken by <code>message_id</code>, never left ambiguous.</p>
+
+  <h2 id="example">Example request</h2>
+  <div class="code-tabs">
+    <div class="code-tab-list" role="tablist">
+      <button class="code-tab is-active" data-tab="tab-curl" role="tab" aria-selected="true">cURL</button>
+      <button class="code-tab" data-tab="tab-py" role="tab" aria-selected="false">Python</button>
+      <button class="code-tab" data-tab="tab-node" role="tab" aria-selected="false">Node.js</button>
+      <button class="code-tab" data-tab="tab-php" role="tab" aria-selected="false">PHP</button>
+    </div>
+    <div id="tab-curl" class="code-panel is-active"><div class="code-block">
+      <div class="code-head"><span>bash</span><button class="copy-btn" data-copy-btn><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="copy-label">Copy</span></button></div>
+      <pre><code data-copy-source>curl "https://connecfy.com/api/v1/sms/received/?page_size=20" \
+  -H "Authorization: Bearer $CONNECFY_API_KEY"</code></pre>
+    </div></div>
+    <div id="tab-py" class="code-panel"><div class="code-block">
+      <div class="code-head"><span>python</span><button class="copy-btn" data-copy-btn><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="copy-label">Copy</span></button></div>
+      <pre><code data-copy-source><span class="tok-fn">import</span> os, requests
+
+resp = requests.get(
+    <span class="tok-str">"https://connecfy.com/api/v1/sms/received/"</span>,
+    headers={<span class="tok-str">"Authorization"</span>: f<span class="tok-str">"Bearer {os.environ['CONNECFY_API_KEY']}"</span>},
+    params={<span class="tok-str">"page_size"</span>: <span class="tok-num">20</span>},
+)
+data = resp.json()
+<span class="tok-fn">for</span> msg <span class="tok-fn">in</span> data[<span class="tok-str">"results"</span>]:
+    print(msg[<span class="tok-str">"from_number"</span>], msg[<span class="tok-str">"message"</span>])</code></pre>
+    </div></div>
+    <div id="tab-node" class="code-panel"><div class="code-block">
+      <div class="code-head"><span>javascript</span><button class="copy-btn" data-copy-btn><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="copy-label">Copy</span></button></div>
+      <pre><code data-copy-source><span class="tok-fn">const</span> res = <span class="tok-fn">await</span> fetch(<span class="tok-str">"https://connecfy.com/api/v1/sms/received/?page_size=20"</span>, {
+  headers: { <span class="tok-str">"Authorization"</span>: `Bearer ${process.env.CONNECFY_API_KEY}` },
+});
+<span class="tok-fn">const</span> { results } = <span class="tok-fn">await</span> res.json();
+results.forEach(m => console.log(m.from_number, m.message));</code></pre>
+    </div></div>
+    <div id="tab-php" class="code-panel"><div class="code-block">
+      <div class="code-head"><span>php</span><button class="copy-btn" data-copy-btn><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="copy-label">Copy</span></button></div>
+      <pre><code data-copy-source>$ch = curl_init(<span class="tok-str">"https://connecfy.com/api/v1/sms/received/?page_size=20"</span>);
+curl_setopt_array($ch, [
+    CURLOPT_RETURNTRANSFER => <span class="tok-fn">true</span>,
+    CURLOPT_HTTPHEADER => [<span class="tok-str">"Authorization: Bearer "</span> . getenv(<span class="tok-str">"CONNECFY_API_KEY"</span>)],
+]);
+$data = json_decode(curl_exec($ch), <span class="tok-fn">true</span>);
+<span class="tok-fn">foreach</span> ($data[<span class="tok-str">"results"</span>] <span class="tok-fn">as</span> $msg) {
+    echo $msg[<span class="tok-str">"from_number"</span>] . <span class="tok-str">": "</span> . $msg[<span class="tok-str">"message"</span>] . <span class="tok-str">"\n"</span>;
+}</code></pre>
+    </div></div>
+  </div>
+
+  <h2 id="response">Example response</h2>
+  <div class="code-block"><div class="code-head"><span>JSON</span><button class="copy-btn" data-copy-btn><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="copy-label">Copy</span></button></div><pre><code data-copy-source><span class="tok-comment">// 200 OK</span>
+{
+  <span class="tok-key">"count"</span>: <span class="tok-num">1</span>,
+  <span class="tok-key">"next"</span>: <span class="tok-str">null</span>,
+  <span class="tok-key">"previous"</span>: <span class="tok-str">null</span>,
+  <span class="tok-key">"next_cursor"</span>: <span class="tok-str">"MjAyNi0wOC0yN1QxMDoyMjo0MS4xNDc4MDdafDkzNGE2NDFjLTY4MjYtNDcwMy05YWJjLTQ5ZDMyOGMwYWE0Zg=="</span>,
+  <span class="tok-key">"results"</span>: [
+    {
+      <span class="tok-key">"message_id"</span>: <span class="tok-str">"934a641c-6826-4703-9abc-49d328c0aa4f"</span>,
+      <span class="tok-key">"direction"</span>: <span class="tok-str">"inbound"</span>,
+      <span class="tok-key">"from_number"</span>: <span class="tok-str">"+15551234567"</span>,
+      <span class="tok-key">"to"</span>: <span class="tok-str">"+10000000077"</span>,
+      <span class="tok-key">"message"</span>: <span class="tok-str">"Thank you for letting us know!"</span>,
+      <span class="tok-key">"status"</span>: <span class="tok-str">"received"</span>,
+      <span class="tok-key">"device_id"</span>: <span class="tok-str">"19478233-26fe-420b-b93f-8fe71aade79e"</span>,
+      <span class="tok-key">"device_name"</span>: <span class="tok-str">"School Office Phone"</span>,
+      <span class="tok-key">"received_at"</span>: <span class="tok-str">"2026-08-27T10:22:41.147807Z"</span>,
+      <span class="tok-key">"created_at"</span>: <span class="tok-str">"2026-08-27T10:22:41.148121Z"</span>
+    }
+  ]
+}</code></pre></div>
+  <p style="font-size:13px;color:var(--ink-3)">Captured from a real production request during verification — not a hand-written mock.</p>
+
+  <h2 id="sync">Incremental sync</h2>
+  <p>For an integration that needs to keep its own copy of received messages up to date — a conversation UI, a sync job — don't re-fetch everything and don't paginate with <code>page</code> numbers for this purpose. An insert happening between two page fetches can shift what an offset-based "page 2" contains, silently repeating or skipping a row. Instead:</p>
+  <ol>
+    <li>Call the endpoint with whatever filters you want (or none, for everything).</li>
+    <li>Process <code>results</code> — for each message, use <code>message_id</code> as your own deduplication key and <code>device_id</code> to know which SIM it came in on.</li>
+    <li>Store <code>next_cursor</code> from the response as your sync checkpoint.</li>
+    <li>Next time, call again with <code>?cursor=&lt;stored value&gt;</code> — this returns only messages that arrived after everything you've already seen, however many there are, in order.</li>
+    <li>Repeat. Store the new <code>next_cursor</code> after every call, including empty ones.</li>
+  </ol>
+  <div class="callout note">
+    <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+    <p><strong class="callout-label">Treat cursor as opaque</strong>Don't construct one yourself from a message's <code>received_at</code> — two messages can share an identical timestamp, and a hand-built cursor can't express "and also skip past this specific one." Always use the exact string the API gave you in <code>next_cursor</code>.</p>
+  </div>
+  <p><code>next_cursor</code> is still returned on a plain, no-cursor request — it points to "now," so a brand-new integration can do one initial call to establish a starting point, then switch to cursor-only calls from then on without a separate bootstrap step.</p>
+
+  <h2 id="duplicates">Duplicate protection</h2>
+  <p>Handled before a message ever reaches this endpoint: the Android app tags each report with a device-generated id, and a retried report for the same physical SMS is recognized and never creates a second row — see <a href="../../sms/receiving/">Receiving SMS</a>. Every <code>message_id</code> this endpoint ever returns corresponds to exactly one physical SMS, permanently. If you're deduplicating on your own side (recommended for any sync job that might be interrupted and resumed), <code>message_id</code> is the only field you need for that — you never need to inspect message content or timestamps to tell two fetches of the same message apart from two different messages.</p>
+
+  <h2 id="associating">Associating a message with a SIM (and, in turn, an organization)</h2>
+  <p><code>device_id</code> is the permanent identifier for which SIM received a message. Since every request is already scoped to the API key's own account, there's no separate "organization id" parameter to pass or check — one Connecfy account per organization (for example, one per school) plus <code>device_id</code> for which of that organization's SIMs is the complete, unambiguous association, enforced server-side rather than trusted from anything the client sends.</p>
+
+  <h2 id="errors">Errors</h2>
+  <div class="table-wrap">
+    <table class="param-table">
+      <thead><tr><th>HTTP</th><th>Cause</th></tr></thead>
+      <tbody>
+        <tr><td>401</td><td>Missing or invalid API key — see <a href="../errors/">Errors</a>.</td></tr>
+        <tr><td>400</td><td>A filter failed validation — malformed <code>since</code>/<code>date_to</code>, a <code>device_id</code> that isn't a valid UUID, or a corrupted <code>cursor</code>.</td></tr>
+        <tr><td>429</td><td>More than 120 requests/minute — see <a href="../rate-limits/">Rate Limits</a>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>An unrecognized <code>device_id</code>, or one belonging to a different account, is never an error — it's treated like any filter that happens to match nothing, returning an empty <code>results</code> list rather than exposing whether that id exists at all.</p>
+
+  <h2 id="compatibility">Backward compatibility</h2>
+  <p>This endpoint is purely additive. It shares its authentication and account-scoping with <a href="../send-sms/">Sending SMS API</a> but doesn't change that endpoint's request or response shape in any way — existing send integrations are unaffected by anything on this page.</p>
 
   <div id="page-nav-mount" class="page-nav"></div>
 
