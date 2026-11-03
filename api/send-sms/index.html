@@ -4,59 +4,66 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sending SMS API — Connecfy Documentation</title>
-<meta name="description" content="Full reference for POST /api/v1/sms/send/: parameters, authentication, cURL/Python/Node.js/PHP examples, the real response shape, and how to check status afterward.">
+<meta name="description" content="POST /api/v1/sms/send/: parameters, examples in four languages, responses and errors.">
 <link rel="canonical" href="https://docs.connecfy.com/api/send-sms/">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Connecfy Documentation">
 <meta property="og:title" content="Sending SMS API — Connecfy Documentation">
-<meta property="og:description" content="Full reference for POST /api/v1/sms/send/: parameters, authentication, cURL/Python/Node.js/PHP examples, the real response shape, and how to check status afterward.">
+<meta property="og:description" content="POST /api/v1/sms/send/: parameters, examples in four languages, responses and errors.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://docs.connecfy.com/api/send-sms/">
-<meta name="theme-color" content="#1D4E9B">
+<meta property="og:image" content="https://docs.connecfy.com/img/og-docs.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#142B40">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="preload" href="../../fonts/manrope-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/tokens.css">
 <link rel="stylesheet" href="../../css/docs.css">
 </head>
 <body data-root="../../" data-page="/api/send-sms/">
 <a class="skip-link" href="#main-content">Skip to content</a>
 
 <header class="topbar">
-  <button class="menu-btn" id="menu-btn" aria-label="Toggle navigation" aria-expanded="false" aria-controls="sidebar">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  <button class="menu-btn" id="menu-btn" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
   </button>
-  <a class="brand" href="../../">
-    <span class="mark">C</span>
-    Connecfy <span class="sep">/</span> <span class="subword">Docs</span>
+  <a class="brand" href="../../" aria-label="Connecfy Docs, home">
+    <img class="logo-on-light" src="../../img/connecfy-logo.svg" alt="Connecfy" width="105" height="22">
+    <img class="logo-on-dark" src="../../img/connecfy-logo-light.svg" alt="" width="105" height="22" aria-hidden="true">
+    <span class="subword">Docs</span>
   </a>
-  <nav class="topnav">
-    <a href="../../reference/">API Reference</a>
-    <a href="../../guides/first-sms/">Guides</a>
+  <nav class="topnav" aria-label="Sections">
+    <a href="../../quickstart/">Guides</a>
+    <a href="../../reference/">API reference</a>
     <a href="../../changelog/">Changelog</a>
   </nav>
   <div class="topbar-spacer"></div>
-  <div class="search-box">
-    <svg class="icon-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-    <input id="doc-search-input" type="text" placeholder="Search docs…" autocomplete="off" aria-label="Search documentation">
-    <kbd class="kbd-hint">/</kbd>
-    <div class="search-results" id="doc-search-results" role="listbox"></div>
+  <div class="search-box" role="search">
+    <svg class="icon-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+    <input id="doc-search-input" type="search" placeholder="Search the docs" autocomplete="off" aria-label="Search documentation">
+    <kbd class="kbd-hint" aria-hidden="true">/</kbd>
+    <div class="search-results" id="doc-search-results"></div>
   </div>
-  <span class="version-badge">v1</span>
-  <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode">
-    <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-    <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
+  <span class="version-badge" title="Current API version">API v1</span>
+  <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch between light and dark theme">
+    <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
   </button>
-  <a class="icon-btn" href="https://github.com/yasser-mansour/connecfy" target="_blank" rel="noopener noreferrer" aria-label="Connecfy on GitHub">
-    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.73.5.98 5.24.98 11.5c0 4.86 3.15 8.98 7.52 10.43.55.1.75-.24.75-.53v-2.06c-3.06.67-3.7-1.3-3.7-1.3-.5-1.27-1.22-1.61-1.22-1.61-1-.68.08-.67.08-.67 1.1.08 1.68 1.13 1.68 1.13.98 1.68 2.57 1.2 3.2.91.1-.71.38-1.2.7-1.47-2.44-.28-5-1.22-5-5.43 0-1.2.43-2.18 1.13-2.94-.11-.28-.49-1.4.1-2.92 0 0 .93-.3 3.04 1.12a10.6 10.6 0 0 1 5.54 0c2.11-1.42 3.04-1.12 3.04-1.12.6 1.52.22 2.64.1 2.92.71.76 1.13 1.73 1.13 2.94 0 4.22-2.57 5.15-5.02 5.42.4.34.75 1 .75 2.03v3.01c0 .3.2.64.76.53A10.99 10.99 0 0 0 23 11.5C23 5.24 18.27.5 12 .5z"/></svg>
-  </a>
+  <a class="btn-site" href="https://www.connecfy.com/login/">Dashboard</a>
 </header>
 
 <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
 <nav class="sidebar" id="sidebar" aria-label="Documentation">
-  <div id="sidebar-nav"></div>
+  <div id="sidebar-nav"><div class="sidebar-section"><h3>Getting started</h3><ul><li><a href="../../">Introduction</a></li><li><a href="../../quickstart/">Quickstart</a></li><li><a href="../../concepts/">Core concepts</a></li><li><a href="../../how-it-works/">How Connecfy works</a></li></ul></div><div class="sidebar-section"><h3>Messaging</h3><ul><li><a href="../../sms/sending/">Sending SMS</a></li><li><a href="../../sms/lifecycle/">Message statuses</a></li><li><a href="../../sms/receiving/">Receiving SMS</a></li><li><a href="../../sms/conversations/">Conversations</a></li><li><a href="../../sms/limits/">Limits and restrictions</a></li><li><a href="../../sms/destinations/">Supported destinations</a></li></ul></div><div class="sidebar-section"><h3>Sender numbers</h3><ul><li><a href="../../sender-numbers/">Sender numbers</a></li><li><a href="../../sender-numbers/availability/">Availability</a></li><li><a href="../../sender-numbers/multiple/">Multiple sender numbers</a></li></ul></div><div class="sidebar-section"><h3>API</h3><ul><li><a href="../../api/authentication/">Authentication</a></li><li><a href="../../api/api-keys/">API keys</a></li><li><a href="../../api/send-sms/" class="is-active" aria-current="page">Sending SMS API</a></li><li><a href="../../api/receive-sms/">Receiving SMS API</a></li><li><a href="../../api/account-stats/">Account stats</a></li><li><a href="../../api/errors/">Errors</a></li><li><a href="../../api/rate-limits/">Rate limits</a></li></ul></div><div class="sidebar-section"><h3>Guides</h3><ul><li><a href="../../guides/integrating/">Integrating Connecfy</a></li><li><a href="../../guides/sending-many/">Sending to many recipients</a></li><li><a href="../../guides/handling-failures/">Handling failures</a></li><li><a href="../../guides/reliable-integrations/">Building reliable integrations</a></li></ul></div><div class="sidebar-section"><h3>Account</h3><ul><li><a href="../../account/usage-billing/">Usage and billing</a></li></ul></div><div class="sidebar-section"><h3>Reference</h3><ul><li><a href="../../reference/">API reference</a></li></ul></div><div class="sidebar-section"><h3>Security</h3><ul><li><a href="../../security/">API key security</a></li><li><a href="../../security/data-handling/">Data handling</a></li></ul></div><div class="sidebar-section"><h3>Troubleshooting</h3><ul><li><a href="../../troubleshooting/stuck-queue/">Message stuck in the queue</a></li><li><a href="../../troubleshooting/sender-unavailable/">Sender number unavailable</a></li><li><a href="../../troubleshooting/auth-errors/">Authentication errors</a></li><li><a href="../../troubleshooting/common-errors/">Common errors</a></li></ul></div><div class="sidebar-section"><h3>Changelog</h3><ul><li><a href="../../changelog/">Changelog</a></li></ul></div></div>
 </nav>
 
 <div class="shell">
 <div class="content-wrap with-toc">
-<main class="content" id="main-content">
+<main class="content" id="main-content" tabindex="-1">
 
-  <h1>Sending SMS API</h1>
+<h1>Sending SMS API</h1>
   <p class="lead">Queues one outbound message. Returns as soon as it's queued — not when it's actually sent.</p>
 
   <div class="endpoint-bar"><span class="method method-post">POST</span>/api/v1/sms/send/</div>
@@ -65,19 +72,19 @@
   <p><code>Authorization: Bearer YOUR_API_KEY</code> — see <a href="../authentication/">Authentication</a>.</p>
 
   <h2 id="parameters">Parameters</h2>
-  <div class="table-wrap">
+  <div class="table-wrap" tabindex="0">
     <table class="param-table">
       <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
       <tbody>
         <tr><td><code>to</code></td><td>string</td><td><span class="req-badge">Required</span></td><td>Recipient in E.164 format, e.g. <code>+212612345678</code>.</td></tr>
-        <tr><td><code>from</code></td><td>string</td><td><span class="req-badge">Required</span></td><td>Sender number in E.164 format. Must belong to a SIM your account can send from.</td></tr>
+        <tr><td><code>from</code></td><td>string</td><td><span class="req-badge">Required</span></td><td>Sender number in E.164 format. Must be one of the sender numbers your account can send from.</td></tr>
         <tr><td><code>message</code></td><td>string</td><td><span class="req-badge">Required</span></td><td>Body text, up to 1,600 characters (~10 concatenated SMS segments).</td></tr>
         <tr><td><code>request_id</code></td><td>string</td><td><span class="opt-badge">Optional</span></td><td>Your own idempotency key. Reusing it within 24h returns the original message instead of creating a duplicate.</td></tr>
         <tr><td><code>send_at</code></td><td>ISO 8601 (UTC)</td><td><span class="opt-badge">Optional</span></td><td>Hold the message until this time instead of sending immediately. Must be in the future.</td></tr>
       </tbody>
     </table>
   </div>
-  <p class="col-note" style="font-size:13px;color:var(--ink-3);margin-top:-10px">The field is <code>from</code> in JSON; some client libraries reserve that word, so the API also accepts <code>from_number</code> as an equivalent alias.</p>
+  <p class="note-sm">The field is <code>from</code> in JSON; some client libraries reserve that word, so the API also accepts <code>from_number</code> as an equivalent alias.</p>
 
   <h2 id="example">Example request</h2>
   <div class="code-tabs">
@@ -89,7 +96,7 @@
     </div>
     <div id="tab-curl" class="code-panel is-active"><div class="code-block">
       <div class="code-head"><span>bash</span><button class="copy-btn" data-copy-btn><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="copy-label">Copy</span></button></div>
-      <pre><code data-copy-source>curl -X POST https://www.connecfy.com/api/v1/sms/send/ \
+      <pre tabindex="0"><code data-copy-source>curl -X POST https://www.connecfy.com/api/v1/sms/send/ \
   -H "Authorization: Bearer $CONNECFY_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
@@ -101,7 +108,7 @@
     </div></div>
     <div id="tab-py" class="code-panel"><div class="code-block">
       <div class="code-head"><span>python</span><button class="copy-btn" data-copy-btn><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="copy-label">Copy</span></button></div>
-      <pre><code data-copy-source><span class="tok-fn">import</span> os, requests
+      <pre tabindex="0"><code data-copy-source><span class="tok-fn">import</span> os, requests
 
 resp = requests.post(
     <span class="tok-str">"https://www.connecfy.com/api/v1/sms/send/"</span>,
@@ -118,7 +125,7 @@ message_id = data[<span class="tok-str">"message_id"</span>]</code></pre>
     </div></div>
     <div id="tab-node" class="code-panel"><div class="code-block">
       <div class="code-head"><span>javascript</span><button class="copy-btn" data-copy-btn><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="copy-label">Copy</span></button></div>
-      <pre><code data-copy-source><span class="tok-fn">const</span> res = <span class="tok-fn">await</span> fetch(<span class="tok-str">"https://www.connecfy.com/api/v1/sms/send/"</span>, {
+      <pre tabindex="0"><code data-copy-source><span class="tok-fn">const</span> res = <span class="tok-fn">await</span> fetch(<span class="tok-str">"https://www.connecfy.com/api/v1/sms/send/"</span>, {
   method: <span class="tok-str">"POST"</span>,
   headers: {
     <span class="tok-str">"Authorization"</span>: `Bearer ${process.env.CONNECFY_API_KEY}`,
@@ -135,7 +142,7 @@ message_id = data[<span class="tok-str">"message_id"</span>]</code></pre>
     </div></div>
     <div id="tab-php" class="code-panel"><div class="code-block">
       <div class="code-head"><span>php</span><button class="copy-btn" data-copy-btn><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="copy-label">Copy</span></button></div>
-      <pre><code data-copy-source>$ch = curl_init(<span class="tok-str">"https://www.connecfy.com/api/v1/sms/send/"</span>);
+      <pre tabindex="0"><code data-copy-source>$ch = curl_init(<span class="tok-str">"https://www.connecfy.com/api/v1/sms/send/"</span>);
 curl_setopt_array($ch, [
     CURLOPT_POST => <span class="tok-fn">true</span>,
     CURLOPT_RETURNTRANSFER => <span class="tok-fn">true</span>,
@@ -157,7 +164,7 @@ $messageId = $data[<span class="tok-str">"message_id"</span>];</code></pre>
 
   <h2 id="response">Response</h2>
   <p><code>202 Accepted</code> — queued, not yet sent:</p>
-  <div class="code-block"><div class="code-head"><span>JSON</span><button class="copy-btn" data-copy-btn><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="copy-label">Copy</span></button></div><pre><code data-copy-source>{
+  <div class="code-block"><div class="code-head"><span>JSON</span><button class="copy-btn" data-copy-btn><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="copy-label">Copy</span></button></div><pre tabindex="0"><code data-copy-source>{
   <span class="tok-key">"status"</span>: <span class="tok-str">"queued"</span>,
   <span class="tok-key">"message_id"</span>: <span class="tok-str">"f3a1b2c4-d5e6-7890-abcd-ef1234567890"</span>,
   <span class="tok-key">"request_id"</span>: <span class="tok-str">"order-12345"</span>,
@@ -167,12 +174,13 @@ $messageId = $data[<span class="tok-str">"message_id"</span>];</code></pre>
   <span class="tok-key">"created_at"</span>: <span class="tok-str">"2026-08-26T14:30:00.123Z"</span>
 }</code></pre></div>
   <p>Replaying the same <code>request_id</code> within 24 hours returns this identical body again with <code>200 OK</code> instead of creating a second message.</p>
+  <p><code>device_id</code> is the identifier of the sender number the message will be sent from, and <code>from_number</code> is that number.</p>
 
   <h2 id="checking-status">Checking status afterward</h2>
   <div class="endpoint-bar"><span class="method method-get">GET</span>/api/v1/sms/&lt;message_id&gt;/</div>
-  <div class="code-block"><div class="code-head"><span>bash</span><button class="copy-btn" data-copy-btn><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="copy-label">Copy</span></button></div><pre><code data-copy-source>curl https://www.connecfy.com/api/v1/sms/f3a1b2c4-d5e6-7890-abcd-ef1234567890/ \
+  <div class="code-block"><div class="code-head"><span>bash</span><button class="copy-btn" data-copy-btn><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="copy-label">Copy</span></button></div><pre tabindex="0"><code data-copy-source>curl https://www.connecfy.com/api/v1/sms/f3a1b2c4-d5e6-7890-abcd-ef1234567890/ \
   -H "Authorization: Bearer $CONNECFY_API_KEY"</code></pre></div>
-  <div class="code-block"><div class="code-head"><span>JSON</span><button class="copy-btn" data-copy-btn><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="copy-label">Copy</span></button></div><pre><code data-copy-source><span class="tok-comment">// 200 OK</span>
+  <div class="code-block"><div class="code-head"><span>JSON</span><button class="copy-btn" data-copy-btn><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="copy-label">Copy</span></button></div><pre tabindex="0"><code data-copy-source><span class="tok-comment">// 200 OK</span>
 {
   <span class="tok-key">"status"</span>: <span class="tok-str">"delivered"</span>,
   <span class="tok-key">"message_id"</span>: <span class="tok-str">"f3a1b2c4-..."</span>,
@@ -186,16 +194,16 @@ $messageId = $data[<span class="tok-str">"message_id"</span>];</code></pre>
 
   <h2 id="errors">Errors</h2>
   <p>Full list with causes and fixes: <a href="../errors/">Errors</a>. The ones specific to sending:</p>
-  <div class="table-wrap">
+  <div class="table-wrap" tabindex="0">
     <table class="param-table">
       <thead><tr><th>HTTP</th><th>code</th><th>Cause</th></tr></thead>
       <tbody>
         <tr><td>400</td><td><em>(field name)</em></td><td>A field failed validation — see the body for which one</td></tr>
         <tr><td>401</td><td><code>auth_invalid_key</code></td><td>Missing, wrong, or revoked API key</td></tr>
         <tr><td>402</td><td><code>quota_exceeded</code></td><td>Monthly SMS limit reached for your plan</td></tr>
-        <tr><td>403</td><td><code>from_number_not_found</code></td><td><code>from</code> isn't a number registered to any SIM on your account</td></tr>
+        <tr><td>403</td><td><code>from_number_not_found</code></td><td><code>from</code> isn't one of the sender numbers on your account</td></tr>
         <tr><td>403</td><td><code>from_number_access_denied</code></td><td>The number exists, but your account isn't allowed to send from it</td></tr>
-        <tr><td>503</td><td><code>device_inactive</code></td><td>The SIM behind <code>from</code> has been deactivated</td></tr>
+        <tr><td>503</td><td><code>device_inactive</code></td><td>The sender number behind <code>from</code> has been deactivated</td></tr>
         <tr><td>429</td><td>—</td><td>More than 120 requests/min — see <a href="../rate-limits/">Rate Limits</a></td></tr>
       </tbody>
     </table>
@@ -204,21 +212,28 @@ $messageId = $data[<span class="tok-str">"message_id"</span>];</code></pre>
   <h2 id="lifecycle">Message lifecycle</h2>
   <p>What happens after <code>queued</code>, and what <code>delivered</code> actually confirms: <a href="../../sms/lifecycle/">Message Lifecycle</a>.</p>
 
-  <div id="page-nav-mount" class="page-nav"></div>
-
-  <div class="doc-footer">
-    <span>Connecfy API v1</span>
-    <a href="https://github.com/yasser-mansour/connecfy/edit/main/docs/api/send-sms/index.html" target="_blank" rel="noopener noreferrer">Edit this page on GitHub</a>
-  </div>
+  <div id="page-nav-mount" class="page-nav"><a class="nav-prev" href="../../api/api-keys/"><span class="pn-label">&larr; Previous</span><span class="pn-title">API keys</span></a><a class="nav-next" href="../../api/receive-sms/"><span class="pn-label">Next &rarr;</span><span class="pn-title">Receiving SMS API</span></a></div>
 </main>
-<aside class="page-toc" id="page-toc">
+<aside class="page-toc" id="page-toc" aria-label="On this page">
   <div class="toc-inner">
-    <h4>On this page</h4>
+    <h2>On this page</h2>
     <ul id="page-toc-list"></ul>
   </div>
 </aside>
 </div>
 </div>
+
+<footer class="doc-site-footer">
+  <div class="doc-site-footer__inner">
+    <p>Connecfy is developed and operated by <a href="https://mansourtechnologies.com/" rel="noopener">Mansour Technologies</a>. &copy; 2026 Mansour Technologies. All rights reserved.</p>
+    <p class="doc-site-footer__links">
+      <a href="https://www.connecfy.com/">connecfy.com</a>
+      <a href="https://www.connecfy.com/contact/">Contact</a>
+      <a href="https://www.connecfy.com/legal/">Legal</a>
+      <a class="doc-site-footer__logo" href="https://mansourtechnologies.com/" rel="noopener" aria-label="Mansour Technologies"><img class="logo-on-light" src="../../img/mansour-technologies.svg" alt="Mansour Technologies" width="112" height="18" loading="lazy"><img class="logo-on-dark" src="../../img/mansour-technologies-white.svg" alt="" width="112" height="18" loading="lazy" aria-hidden="true"></a>
+    </p>
+  </div>
+</footer>
 
 <script src="../../js/nav-data.js"></script>
 <script src="../../js/search-index.js"></script>

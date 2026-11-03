@@ -3,99 +3,118 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How Connecfy Works — Connecfy Documentation</title>
-<meta name="description" content="The polling and claiming model behind Connecfy: how a queued message reaches a phone, why it takes up to 20 seconds, and what happens when a gateway goes offline mid-send.">
+<title>How Connecfy works — Connecfy Documentation</title>
+<meta name="description" content="What happens between your request and the recipient, and what Connecfy does and does not promise.">
 <link rel="canonical" href="https://docs.connecfy.com/how-it-works/">
-<meta property="og:title" content="How Connecfy Works — Connecfy Documentation">
-<meta property="og:description" content="The polling and claiming model behind Connecfy: how a queued message reaches a phone, why it takes up to 20 seconds, and what happens when a gateway goes offline mid-send.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Connecfy Documentation">
+<meta property="og:title" content="How Connecfy works — Connecfy Documentation">
+<meta property="og:description" content="What happens between your request and the recipient, and what Connecfy does and does not promise.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://docs.connecfy.com/how-it-works/">
-<meta name="theme-color" content="#1D4E9B">
+<meta property="og:image" content="https://docs.connecfy.com/img/og-docs.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#142B40">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="preload" href="../fonts/manrope-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/tokens.css">
 <link rel="stylesheet" href="../css/docs.css">
 </head>
 <body data-root="../" data-page="/how-it-works/">
 <a class="skip-link" href="#main-content">Skip to content</a>
 
 <header class="topbar">
-  <button class="menu-btn" id="menu-btn" aria-label="Toggle navigation" aria-expanded="false" aria-controls="sidebar">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  <button class="menu-btn" id="menu-btn" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
   </button>
-  <a class="brand" href="../">
-    <span class="mark">C</span>
-    Connecfy <span class="sep">/</span> <span class="subword">Docs</span>
+  <a class="brand" href="../" aria-label="Connecfy Docs, home">
+    <img class="logo-on-light" src="../img/connecfy-logo.svg" alt="Connecfy" width="105" height="22">
+    <img class="logo-on-dark" src="../img/connecfy-logo-light.svg" alt="" width="105" height="22" aria-hidden="true">
+    <span class="subword">Docs</span>
   </a>
-  <nav class="topnav">
-    <a href="../reference/">API Reference</a>
-    <a href="../guides/first-sms/">Guides</a>
+  <nav class="topnav" aria-label="Sections">
+    <a href="../quickstart/">Guides</a>
+    <a href="../reference/">API reference</a>
     <a href="../changelog/">Changelog</a>
   </nav>
   <div class="topbar-spacer"></div>
-  <div class="search-box">
-    <svg class="icon-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-    <input id="doc-search-input" type="text" placeholder="Search docs…" autocomplete="off" aria-label="Search documentation">
-    <kbd class="kbd-hint">/</kbd>
-    <div class="search-results" id="doc-search-results" role="listbox"></div>
+  <div class="search-box" role="search">
+    <svg class="icon-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+    <input id="doc-search-input" type="search" placeholder="Search the docs" autocomplete="off" aria-label="Search documentation">
+    <kbd class="kbd-hint" aria-hidden="true">/</kbd>
+    <div class="search-results" id="doc-search-results"></div>
   </div>
-  <span class="version-badge">v1</span>
-  <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode">
-    <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-    <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
+  <span class="version-badge" title="Current API version">API v1</span>
+  <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch between light and dark theme">
+    <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
   </button>
-  <a class="icon-btn" href="https://github.com/yasser-mansour/connecfy" target="_blank" rel="noopener noreferrer" aria-label="Connecfy on GitHub">
-    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.73.5.98 5.24.98 11.5c0 4.86 3.15 8.98 7.52 10.43.55.1.75-.24.75-.53v-2.06c-3.06.67-3.7-1.3-3.7-1.3-.5-1.27-1.22-1.61-1.22-1.61-1-.68.08-.67.08-.67 1.1.08 1.68 1.13 1.68 1.13.98 1.68 2.57 1.2 3.2.91.1-.71.38-1.2.7-1.47-2.44-.28-5-1.22-5-5.43 0-1.2.43-2.18 1.13-2.94-.11-.28-.49-1.4.1-2.92 0 0 .93-.3 3.04 1.12a10.6 10.6 0 0 1 5.54 0c2.11-1.42 3.04-1.12 3.04-1.12.6 1.52.22 2.64.1 2.92.71.76 1.13 1.73 1.13 2.94 0 4.22-2.57 5.15-5.02 5.42.4.34.75 1 .75 2.03v3.01c0 .3.2.64.76.53A10.99 10.99 0 0 0 23 11.5C23 5.24 18.27.5 12 .5z"/></svg>
-  </a>
+  <a class="btn-site" href="https://www.connecfy.com/login/">Dashboard</a>
 </header>
 
 <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
 <nav class="sidebar" id="sidebar" aria-label="Documentation">
-  <div id="sidebar-nav"></div>
+  <div id="sidebar-nav"><div class="sidebar-section"><h3>Getting started</h3><ul><li><a href="../">Introduction</a></li><li><a href="../quickstart/">Quickstart</a></li><li><a href="../concepts/">Core concepts</a></li><li><a href="../how-it-works/" class="is-active" aria-current="page">How Connecfy works</a></li></ul></div><div class="sidebar-section"><h3>Messaging</h3><ul><li><a href="../sms/sending/">Sending SMS</a></li><li><a href="../sms/lifecycle/">Message statuses</a></li><li><a href="../sms/receiving/">Receiving SMS</a></li><li><a href="../sms/conversations/">Conversations</a></li><li><a href="../sms/limits/">Limits and restrictions</a></li><li><a href="../sms/destinations/">Supported destinations</a></li></ul></div><div class="sidebar-section"><h3>Sender numbers</h3><ul><li><a href="../sender-numbers/">Sender numbers</a></li><li><a href="../sender-numbers/availability/">Availability</a></li><li><a href="../sender-numbers/multiple/">Multiple sender numbers</a></li></ul></div><div class="sidebar-section"><h3>API</h3><ul><li><a href="../api/authentication/">Authentication</a></li><li><a href="../api/api-keys/">API keys</a></li><li><a href="../api/send-sms/">Sending SMS API</a></li><li><a href="../api/receive-sms/">Receiving SMS API</a></li><li><a href="../api/account-stats/">Account stats</a></li><li><a href="../api/errors/">Errors</a></li><li><a href="../api/rate-limits/">Rate limits</a></li></ul></div><div class="sidebar-section"><h3>Guides</h3><ul><li><a href="../guides/integrating/">Integrating Connecfy</a></li><li><a href="../guides/sending-many/">Sending to many recipients</a></li><li><a href="../guides/handling-failures/">Handling failures</a></li><li><a href="../guides/reliable-integrations/">Building reliable integrations</a></li></ul></div><div class="sidebar-section"><h3>Account</h3><ul><li><a href="../account/usage-billing/">Usage and billing</a></li></ul></div><div class="sidebar-section"><h3>Reference</h3><ul><li><a href="../reference/">API reference</a></li></ul></div><div class="sidebar-section"><h3>Security</h3><ul><li><a href="../security/">API key security</a></li><li><a href="../security/data-handling/">Data handling</a></li></ul></div><div class="sidebar-section"><h3>Troubleshooting</h3><ul><li><a href="../troubleshooting/stuck-queue/">Message stuck in the queue</a></li><li><a href="../troubleshooting/sender-unavailable/">Sender number unavailable</a></li><li><a href="../troubleshooting/auth-errors/">Authentication errors</a></li><li><a href="../troubleshooting/common-errors/">Common errors</a></li></ul></div><div class="sidebar-section"><h3>Changelog</h3><ul><li><a href="../changelog/">Changelog</a></li></ul></div></div>
 </nav>
 
 <div class="shell">
 <div class="content-wrap with-toc">
-<main class="content" id="main-content">
+<main class="content" id="main-content" tabindex="-1">
 
-  <h1>How Connecfy Works</h1>
-  <p class="lead">The short version: there is no persistent connection between Connecfy and your phones. Every gateway asks for work on a timer. Understanding that one fact explains almost everything about Connecfy's timing and failure behavior.</p>
+<h1>How Connecfy works</h1>
+<p class="lead">What happens between your request and the recipient's phone, and what Connecfy does and does not promise along the way.</p>
 
-  <h2 id="polling-not-push">Polling, not push</h2>
-  <p>When your app calls <a href="../api/send-sms/"><code>POST /api/v1/sms/send/</code></a>, the message is written to the queue with status <code>queued</code> and the request returns immediately — nothing is sent yet. The gateway behind the target SIM polls Connecfy roughly <strong>every 20 seconds</strong> asking "anything for me?" That poll is the only moment a queued message can move. There's no SMPP session, no push channel, no way to shortcut this — the average time from API call to a message being picked up is about 10 seconds, worst case just under 20.</p>
+<h2 id="journey">The journey of a message</h2>
+<ol>
+  <li><strong>You submit it.</strong> Through <code>POST /api/v1/sms/send/</code> or the dashboard. Connecfy checks the request, confirms your account may send from that sender number, and counts the message against your monthly allowance. The API answers <code>202 Accepted</code> with a <code>message_id</code>. The status is <span class="status-chip">queued</span>.</li>
+  <li><strong>It is dispatched.</strong> Connecfy picks the message up and starts sending it from your sender number. This normally begins within about 20 seconds of queuing. The status becomes <span class="status-chip s-sending">sending</span>.</li>
+  <li><strong>It is handed to the mobile network.</strong> The status becomes <span class="status-chip s-sent">sent</span>.</li>
+  <li><strong>The network reports back.</strong> Where the destination network returns a delivery receipt, the status becomes <span class="status-chip s-delivered">delivered</span>. If the message could not be sent, it becomes <span class="status-chip s-failed">failed</span>.</li>
+</ol>
+<p>Replies work the other way round: a text sent to one of your dedicated sender numbers is stored as an inbound message with the status <span class="status-chip s-received">received</span>. See <a href="../sms/receiving/">Receiving SMS</a>.</p>
 
-  <p>A phone reports its own health the same way: a heartbeat call roughly every <strong>15 seconds</strong> carrying battery level and signal strength. If 45 seconds pass with no heartbeat, the dashboard marks that SIM offline — not because Connecfy detected a disconnect event, but because it stopped hearing from it.</p>
+<h2 id="retries">Automatic retries</h2>
+<p>If a message is picked up but no result comes back, Connecfy puts it back in the queue after about 3 minutes and tries again, up to 3 attempts in total. If every attempt fails, the message ends as <code>failed</code> with the reason <em>Delivery timeout</em>.</p>
 
-  <h2 id="claiming">Claiming a message</h2>
-  <p>Each poll can claim up to 50 queued messages atomically — the database locks the rows it hands out (<code>SELECT … FOR UPDATE SKIP LOCKED</code>) so if you run more than one SIM on the same account, or a poll retries after a slow response, two gateways can never both pick up the same message. Once claimed, a message moves to <code>sending</code> and belongs to that device until it reports back.</p>
+<h2 id="limits">What Connecfy does not promise</h2>
+<div class="callout warn"><svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg><p><strong class="callout-label">Sent is not a read receipt</strong><code>sent</code> means the message was handed to the mobile network. It does not prove the recipient received it. Not every network returns delivery receipts, so a message that stays at <code>sent</code> has often arrived. Only <code>failed</code> is a failure signal.</p></div>
+<ul>
+  <li><strong>Timing is typical, not guaranteed.</strong> Dispatch usually starts within about 20 seconds. Network conditions and the destination carrier add their own delay.</li>
+  <li><strong>Messages can wait.</strong> If the sender number is unavailable, the message stays queued until it is back. See <a href="../sender-numbers/availability/">Availability</a>.</li>
+  <li><strong>No push notifications yet.</strong> Connecfy does not call your server when a status changes or a reply arrives. You read status with <code>GET /api/v1/sms/&lt;id&gt;/</code> and replies with <code>GET /api/v1/sms/received/</code>. See <a href="../guides/reliable-integrations/">Building reliable integrations</a>.</li>
+  <li><strong>SMS is not private.</strong> Don't send passwords or card numbers. See <a href="../security/data-handling/">Data handling</a>.</li>
+</ul>
 
-  <div class="callout note">
-    <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-    <p><strong class="callout-label">Throughput</strong>One SIM's practical ceiling is roughly 50 messages × 3 polls/minute — a few hundred messages a minute, not a hard platform-wide cap. Sending a large batch faster than one SIM can drain it just means it queues across more poll cycles; spreading the batch across more SIMs raises the ceiling linearly.</p>
-  </div>
+<h2 id="where-next">Where to go next</h2>
+<div class="next-steps">
+  <a class="step-link" href="../sms/lifecycle/"><div class="sl-label">Reference</div><div class="sl-title">Message statuses →</div><div class="sl-desc">Every status, and how a message reaches failed.</div></a>
+  <a class="step-link" href="../troubleshooting/stuck-queue/"><div class="sl-label">Troubleshooting</div><div class="sl-title">Stuck in the queue →</div><div class="sl-desc">What to check when a message isn't moving.</div></a>
+</div>
 
-  <h2 id="stuck-message-recovery">What happens if a phone drops mid-send</h2>
-  <p>A message claimed by a phone that then loses power, loses its SIM, or crashes would stay stuck in <code>sending</code> forever if nothing intervened. Connecfy doesn't run a background sweep for this — instead, every time <em>any</em> of that account's devices polls for new work, Connecfy first checks for that account's own messages that have been claimed for more than <strong>3 minutes</strong> without a status report, and puts them back in the queue. This happens automatically, up to <strong>3 times</strong> per message; after that it's marked <code>failed</code>. See <a href="../sms/lifecycle/">Message Lifecycle</a> for the full state diagram.</p>
-
-  <h2 id="no-sim-yet">Sending before you own a SIM</h2>
-  <p>If your account has no SIM of its own, sends are routed automatically to Connecfy's shared platform pool — the same polling and claiming mechanism, just against phones Connecfy operates rather than yours. This exists so you can integrate and test immediately; most accounts running real volume connect their own SIM for control over the sending number and dedicated throughput. See <a href="../sim-cards/">SIM Cards</a>.</p>
-
-  <h2 id="receiving-in-reverse">Receiving works the same way, in reverse</h2>
-  <p>An SMS arriving on a connected SIM is picked up locally and reported to Connecfy on the gateway's next check-in — there's no separate "inbound poll," it rides the same heartbeat cycle. See <a href="../sms/receiving/">Receiving SMS</a> for what's implemented today and its one real limitation.</p>
-
-  <div id="page-nav-mount" class="page-nav"></div>
-
-  <div class="doc-footer">
-    <span>Connecfy API v1</span>
-    <a href="https://github.com/yasser-mansour/connecfy/edit/main/docs/how-it-works/index.html" target="_blank" rel="noopener noreferrer">Edit this page on GitHub</a>
-  </div>
+  <div id="page-nav-mount" class="page-nav"><a class="nav-prev" href="../concepts/"><span class="pn-label">&larr; Previous</span><span class="pn-title">Core concepts</span></a><a class="nav-next" href="../sms/sending/"><span class="pn-label">Next &rarr;</span><span class="pn-title">Sending SMS</span></a></div>
 </main>
-<aside class="page-toc" id="page-toc">
+<aside class="page-toc" id="page-toc" aria-label="On this page">
   <div class="toc-inner">
-    <h4>On this page</h4>
+    <h2>On this page</h2>
     <ul id="page-toc-list"></ul>
   </div>
 </aside>
 </div>
 </div>
+
+<footer class="doc-site-footer">
+  <div class="doc-site-footer__inner">
+    <p>Connecfy is developed and operated by <a href="https://mansourtechnologies.com/" rel="noopener">Mansour Technologies</a>. &copy; 2026 Mansour Technologies. All rights reserved.</p>
+    <p class="doc-site-footer__links">
+      <a href="https://www.connecfy.com/">connecfy.com</a>
+      <a href="https://www.connecfy.com/contact/">Contact</a>
+      <a href="https://www.connecfy.com/legal/">Legal</a>
+      <a class="doc-site-footer__logo" href="https://mansourtechnologies.com/" rel="noopener" aria-label="Mansour Technologies"><img class="logo-on-light" src="../img/mansour-technologies.svg" alt="Mansour Technologies" width="112" height="18" loading="lazy"><img class="logo-on-dark" src="../img/mansour-technologies-white.svg" alt="" width="112" height="18" loading="lazy" aria-hidden="true"></a>
+    </p>
+  </div>
+</footer>
 
 <script src="../js/nav-data.js"></script>
 <script src="../js/search-index.js"></script>

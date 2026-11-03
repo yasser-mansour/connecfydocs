@@ -21,7 +21,7 @@
   /* ---- Sidebar ---------------------------------------------------- */
   function renderSidebar(){
     var mount = document.getElementById("sidebar-nav");
-    if (!mount || typeof CONNECFY_NAV === "undefined") return;
+    if (!mount || mount.children.length || typeof CONNECFY_NAV === "undefined") return;
     var html = "";
     CONNECFY_NAV.forEach(function(section){
       html += '<div class="sidebar-section"><h3>' + section.section + '</h3><ul>';
@@ -38,7 +38,7 @@
   /* ---- Prev / Next footer ------------------------------------------ */
   function renderPageNav(){
     var mount = document.getElementById("page-nav-mount");
-    if (!mount || typeof CONNECFY_FLOW === "undefined") return;
+    if (!mount || mount.children.length || typeof CONNECFY_FLOW === "undefined") return;
     var idx = -1;
     for (var i = 0; i < CONNECFY_FLOW.length; i++){
       if (CONNECFY_FLOW[i].url === page){ idx = i; break; }
@@ -62,8 +62,8 @@
     var sidebar = document.getElementById("sidebar");
     var backdrop = document.getElementById("sidebar-backdrop");
     if (!btn || !sidebar || !backdrop) return;
-    function open(){ sidebar.classList.add("is-open"); backdrop.classList.add("is-open"); btn.setAttribute("aria-expanded","true"); }
-    function close(){ sidebar.classList.remove("is-open"); backdrop.classList.remove("is-open"); btn.setAttribute("aria-expanded","false"); }
+    function open(){ sidebar.classList.add("is-open"); backdrop.classList.add("is-open"); btn.setAttribute("aria-expanded","true"); btn.setAttribute("aria-label","Close navigation"); }
+    function close(){ sidebar.classList.remove("is-open"); backdrop.classList.remove("is-open"); btn.setAttribute("aria-expanded","false"); btn.setAttribute("aria-label","Open navigation"); }
     btn.addEventListener("click", function(){
       sidebar.classList.contains("is-open") ? close() : open();
     });
@@ -138,7 +138,8 @@
       var target = id && document.getElementById(id);
       if (!target) return;
       e.preventDefault();
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      target.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
       history.pushState(null, "", "#" + id);
       target.setAttribute("tabindex", "-1");
       target.focus({ preventScroll: true });

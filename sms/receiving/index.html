@@ -4,109 +4,112 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Receiving SMS — Connecfy Documentation</title>
-<meta name="description" content="How to turn on inbound SMS, how a received text reaches Connecfy, duplicate handling, and the one real limitation today.">
+<meta name="description" content="Turn on receiving, see which numbers receive, and read replies in the dashboard or the API.">
 <link rel="canonical" href="https://docs.connecfy.com/sms/receiving/">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Connecfy Documentation">
 <meta property="og:title" content="Receiving SMS — Connecfy Documentation">
-<meta property="og:description" content="How to turn on inbound SMS, how a received text reaches Connecfy, duplicate handling, and the one real limitation today.">
+<meta property="og:description" content="Turn on receiving, see which numbers receive, and read replies in the dashboard or the API.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://docs.connecfy.com/sms/receiving/">
-<meta name="theme-color" content="#1D4E9B">
+<meta property="og:image" content="https://docs.connecfy.com/img/og-docs.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#142B40">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="preload" href="../../fonts/manrope-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/tokens.css">
 <link rel="stylesheet" href="../../css/docs.css">
 </head>
 <body data-root="../../" data-page="/sms/receiving/">
 <a class="skip-link" href="#main-content">Skip to content</a>
 
 <header class="topbar">
-  <button class="menu-btn" id="menu-btn" aria-label="Toggle navigation" aria-expanded="false" aria-controls="sidebar">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  <button class="menu-btn" id="menu-btn" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
   </button>
-  <a class="brand" href="../../">
-    <span class="mark">C</span>
-    Connecfy <span class="sep">/</span> <span class="subword">Docs</span>
+  <a class="brand" href="../../" aria-label="Connecfy Docs, home">
+    <img class="logo-on-light" src="../../img/connecfy-logo.svg" alt="Connecfy" width="105" height="22">
+    <img class="logo-on-dark" src="../../img/connecfy-logo-light.svg" alt="" width="105" height="22" aria-hidden="true">
+    <span class="subword">Docs</span>
   </a>
-  <nav class="topnav">
-    <a href="../../reference/">API Reference</a>
-    <a href="../../guides/first-sms/">Guides</a>
+  <nav class="topnav" aria-label="Sections">
+    <a href="../../quickstart/">Guides</a>
+    <a href="../../reference/">API reference</a>
     <a href="../../changelog/">Changelog</a>
   </nav>
   <div class="topbar-spacer"></div>
-  <div class="search-box">
-    <svg class="icon-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-    <input id="doc-search-input" type="text" placeholder="Search docs…" autocomplete="off" aria-label="Search documentation">
-    <kbd class="kbd-hint">/</kbd>
-    <div class="search-results" id="doc-search-results" role="listbox"></div>
+  <div class="search-box" role="search">
+    <svg class="icon-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+    <input id="doc-search-input" type="search" placeholder="Search the docs" autocomplete="off" aria-label="Search documentation">
+    <kbd class="kbd-hint" aria-hidden="true">/</kbd>
+    <div class="search-results" id="doc-search-results"></div>
   </div>
-  <span class="version-badge">v1</span>
-  <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode">
-    <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-    <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
+  <span class="version-badge" title="Current API version">API v1</span>
+  <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch between light and dark theme">
+    <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
   </button>
-  <a class="icon-btn" href="https://github.com/yasser-mansour/connecfy" target="_blank" rel="noopener noreferrer" aria-label="Connecfy on GitHub">
-    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.73.5.98 5.24.98 11.5c0 4.86 3.15 8.98 7.52 10.43.55.1.75-.24.75-.53v-2.06c-3.06.67-3.7-1.3-3.7-1.3-.5-1.27-1.22-1.61-1.22-1.61-1-.68.08-.67.08-.67 1.1.08 1.68 1.13 1.68 1.13.98 1.68 2.57 1.2 3.2.91.1-.71.38-1.2.7-1.47-2.44-.28-5-1.22-5-5.43 0-1.2.43-2.18 1.13-2.94-.11-.28-.49-1.4.1-2.92 0 0 .93-.3 3.04 1.12a10.6 10.6 0 0 1 5.54 0c2.11-1.42 3.04-1.12 3.04-1.12.6 1.52.22 2.64.1 2.92.71.76 1.13 1.73 1.13 2.94 0 4.22-2.57 5.15-5.02 5.42.4.34.75 1 .75 2.03v3.01c0 .3.2.64.76.53A10.99 10.99 0 0 0 23 11.5C23 5.24 18.27.5 12 .5z"/></svg>
-  </a>
+  <a class="btn-site" href="https://www.connecfy.com/login/">Dashboard</a>
 </header>
 
 <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
 <nav class="sidebar" id="sidebar" aria-label="Documentation">
-  <div id="sidebar-nav"></div>
+  <div id="sidebar-nav"><div class="sidebar-section"><h3>Getting started</h3><ul><li><a href="../../">Introduction</a></li><li><a href="../../quickstart/">Quickstart</a></li><li><a href="../../concepts/">Core concepts</a></li><li><a href="../../how-it-works/">How Connecfy works</a></li></ul></div><div class="sidebar-section"><h3>Messaging</h3><ul><li><a href="../../sms/sending/">Sending SMS</a></li><li><a href="../../sms/lifecycle/">Message statuses</a></li><li><a href="../../sms/receiving/" class="is-active" aria-current="page">Receiving SMS</a></li><li><a href="../../sms/conversations/">Conversations</a></li><li><a href="../../sms/limits/">Limits and restrictions</a></li><li><a href="../../sms/destinations/">Supported destinations</a></li></ul></div><div class="sidebar-section"><h3>Sender numbers</h3><ul><li><a href="../../sender-numbers/">Sender numbers</a></li><li><a href="../../sender-numbers/availability/">Availability</a></li><li><a href="../../sender-numbers/multiple/">Multiple sender numbers</a></li></ul></div><div class="sidebar-section"><h3>API</h3><ul><li><a href="../../api/authentication/">Authentication</a></li><li><a href="../../api/api-keys/">API keys</a></li><li><a href="../../api/send-sms/">Sending SMS API</a></li><li><a href="../../api/receive-sms/">Receiving SMS API</a></li><li><a href="../../api/account-stats/">Account stats</a></li><li><a href="../../api/errors/">Errors</a></li><li><a href="../../api/rate-limits/">Rate limits</a></li></ul></div><div class="sidebar-section"><h3>Guides</h3><ul><li><a href="../../guides/integrating/">Integrating Connecfy</a></li><li><a href="../../guides/sending-many/">Sending to many recipients</a></li><li><a href="../../guides/handling-failures/">Handling failures</a></li><li><a href="../../guides/reliable-integrations/">Building reliable integrations</a></li></ul></div><div class="sidebar-section"><h3>Account</h3><ul><li><a href="../../account/usage-billing/">Usage and billing</a></li></ul></div><div class="sidebar-section"><h3>Reference</h3><ul><li><a href="../../reference/">API reference</a></li></ul></div><div class="sidebar-section"><h3>Security</h3><ul><li><a href="../../security/">API key security</a></li><li><a href="../../security/data-handling/">Data handling</a></li></ul></div><div class="sidebar-section"><h3>Troubleshooting</h3><ul><li><a href="../../troubleshooting/stuck-queue/">Message stuck in the queue</a></li><li><a href="../../troubleshooting/sender-unavailable/">Sender number unavailable</a></li><li><a href="../../troubleshooting/auth-errors/">Authentication errors</a></li><li><a href="../../troubleshooting/common-errors/">Common errors</a></li></ul></div><div class="sidebar-section"><h3>Changelog</h3><ul><li><a href="../../changelog/">Changelog</a></li></ul></div></div>
 </nav>
 
 <div class="shell">
 <div class="content-wrap with-toc">
-<main class="content" id="main-content">
+<main class="content" id="main-content" tabindex="-1">
 
-  <h1>Receiving SMS</h1>
-  <p class="lead">Any paired SIM can receive as well as send. It's off by default per account and turning it on never changes how sending behaves.</p>
+<h1>Receiving SMS</h1>
+<p class="lead">Texts sent to your dedicated sender numbers are stored on your account and appear in the dashboard and the API. Receiving is off by default and never changes how sending behaves.</p>
 
-  <h2 id="enabling">Enabling it</h2>
-  <p>Dashboard → <strong>Settings → Messaging → Receive incoming SMS</strong>. This is an account-level switch, not per-SIM — every SIM on the account starts reporting inbound texts once it's on. Nothing further to set up — no separate permission or configuration step beyond having a SIM connected.</p>
+<h2 id="enable">Turning it on</h2>
+<p>Go to <strong>Settings → Messaging → Receive incoming SMS</strong>. It is an account-wide switch. There is nothing else to configure. While it is off, incoming texts are accepted and discarded rather than stored, so nothing errors either way.</p>
 
-  <h2 id="how-it-arrives">How a text reaches Connecfy</h2>
-  <p>The gateway picks up the SMS as it arrives, then reports it to Connecfy over the same connection every paired SIM already has open — there's no extra channel to configure. If receiving is off for the account, the report is accepted but discarded rather than rejected, so an integration that doesn't separately track the setting never sees an error either way.</p>
+<h2 id="whose">Which numbers receive</h2>
+<p>A reply is stored on the account that owns the sender number it was sent to. For a number dedicated to your account, that is you. Replies to numbers that Connecfy shares between accounts are not delivered to your account. If you need replies, ask for a dedicated sender number. See <a href="../../sender-numbers/">Sender numbers</a>.</p>
 
-  <h2 id="representation">How a received message looks</h2>
-  <div class="code-block">
-    <div class="code-head"><span>JSON</span><button class="copy-btn" data-copy-btn><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="copy-label">Copy</span></button></div>
-    <pre><code data-copy-source>{
-  <span class="tok-key">"direction"</span>: <span class="tok-str">"inbound"</span>,
-  <span class="tok-key">"status"</span>: <span class="tok-str">"received"</span>,
-  <span class="tok-key">"from_number"</span>: <span class="tok-str">"+212612345678"</span>,
-  <span class="tok-key">"to_number"</span>: <span class="tok-str">"+212600000000"</span>,
-  <span class="tok-key">"message"</span>: <span class="tok-str">"Your appointment is confirmed"</span>,
-  <span class="tok-key">"received_at"</span>: <span class="tok-str">"2026-08-25T09:12:04Z"</span>
-}</code></pre>
-  </div>
-  <p><code>from_number</code> is whoever texted the SIM; <code>to_number</code> is the SIM's own number, when the phone has reported one. It shows up in the same conversation thread as anything sent to or received from that same number — see <a href="../conversations/">Conversations</a>.</p>
+<h2 id="shape">How a received message looks</h2>
+<div class="code-block"><div class="code-head"><span>json</span><button class="copy-btn" data-copy-btn type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M15 9V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3"/></svg><span class="copy-label">Copy</span></button></div><pre tabindex="0"><code data-copy-source>{
+  "message_id": "9d2f1c6e-3a54-4b8e-9c71-0e5f2a8b7d10",
+  "direction": "inbound",
+  "status": "received",
+  "from_number": "+212612345678",
+  "to": "+212600000000",
+  "message": "Your appointment is confirmed",
+  "received_at": "2026-08-25T09:12:04Z"
+}</code></pre></div>
+<p><code>from_number</code> is whoever sent the text; <code>to</code> is your sender number. The message appears in the same conversation as everything you sent to that person. See <a href="../../sms/conversations/">Conversations</a>.</p>
 
-  <h2 id="duplicates">Duplicate handling</h2>
-  <p>Each report can carry a <code>client_message_id</code> generated at the point of receipt. If the same id arrives twice — a retried upload after a dropped response, for instance — Connecfy returns the original record instead of creating a second one. Reports sent without an id are recorded as-is, with no de-duplication, since there's nothing to match against.</p>
+<h2 id="api">Reading received messages from your code</h2>
+<p><code>GET /api/v1/sms/received/</code> uses the same API key as sending. It is paginated and filterable, with a cursor for a sync loop that never repeats or skips a message. See <a href="../../api/receive-sms/">Receiving SMS API</a>.</p>
+<div class="callout warn"><svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg><p><strong class="callout-label">No push notifications yet</strong>Connecfy doesn't call your server when a reply arrives, so reacting to new messages means polling the endpoint above. If your integration genuinely needs push delivery, tell us about your use case first.</p></div>
 
-  <h2 id="retry-behavior">Retry behavior</h2>
-  <p>If reporting a received text fails (a brief connectivity drop, for instance), it's held and retried on the next check-in rather than dropped. This is implemented; it has not yet been exercised under a real sustained loss-of-connectivity test, so treat "survives a long offline stretch" as the intent rather than a fully field-verified guarantee.</p>
-
-  <h2 id="api-access">Reading received messages from your own code</h2>
-  <p><code>GET /api/v1/sms/received/</code> — the same authenticated API key as sending, paginated and filterable, with a cursor for a reliable sync loop that never re-shows or skips a message. Full reference: <a href="../../api/receive-sms/">Receiving SMS API</a>.</p>
-
-  <div class="callout limitation">
-    <p><strong class="callout-label">Current limitation</strong>There's no webhook or push notification yet — reacting to a new message means polling the API above rather than being notified the instant one arrives. If your integration genuinely needs push delivery, that's not built yet — talk to Connecfy about your use case first.</p>
-  </div>
-
-  <div id="page-nav-mount" class="page-nav"></div>
-
-  <div class="doc-footer">
-    <span>Connecfy API v1</span>
-    <a href="https://github.com/yasser-mansour/connecfy/edit/main/docs/sms/receiving/index.html" target="_blank" rel="noopener noreferrer">Edit this page on GitHub</a>
-  </div>
+  <div id="page-nav-mount" class="page-nav"><a class="nav-prev" href="../../sms/lifecycle/"><span class="pn-label">&larr; Previous</span><span class="pn-title">Message statuses</span></a><a class="nav-next" href="../../sms/conversations/"><span class="pn-label">Next &rarr;</span><span class="pn-title">Conversations</span></a></div>
 </main>
-<aside class="page-toc" id="page-toc">
+<aside class="page-toc" id="page-toc" aria-label="On this page">
   <div class="toc-inner">
-    <h4>On this page</h4>
+    <h2>On this page</h2>
     <ul id="page-toc-list"></ul>
   </div>
 </aside>
 </div>
 </div>
+
+<footer class="doc-site-footer">
+  <div class="doc-site-footer__inner">
+    <p>Connecfy is developed and operated by <a href="https://mansourtechnologies.com/" rel="noopener">Mansour Technologies</a>. &copy; 2026 Mansour Technologies. All rights reserved.</p>
+    <p class="doc-site-footer__links">
+      <a href="https://www.connecfy.com/">connecfy.com</a>
+      <a href="https://www.connecfy.com/contact/">Contact</a>
+      <a href="https://www.connecfy.com/legal/">Legal</a>
+      <a class="doc-site-footer__logo" href="https://mansourtechnologies.com/" rel="noopener" aria-label="Mansour Technologies"><img class="logo-on-light" src="../../img/mansour-technologies.svg" alt="Mansour Technologies" width="112" height="18" loading="lazy"><img class="logo-on-dark" src="../../img/mansour-technologies-white.svg" alt="" width="112" height="18" loading="lazy" aria-hidden="true"></a>
+    </p>
+  </div>
+</footer>
 
 <script src="../../js/nav-data.js"></script>
 <script src="../../js/search-index.js"></script>

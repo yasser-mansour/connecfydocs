@@ -61,4 +61,15 @@
     var target = wrap.querySelector("#" + tab.getAttribute("data-tab"));
     if (target) target.classList.add("is-active");
   });
+
+  /* Arrow keys move between the tabs of a code switcher (WAI-ARIA tabs pattern). */
+  document.addEventListener("keydown", function(e){
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    var tab = e.target.closest && e.target.closest(".code-tab");
+    if (!tab) return;
+    var tabs = Array.prototype.slice.call(tab.closest(".code-tab-list").querySelectorAll(".code-tab"));
+    var next = tabs[(tabs.indexOf(tab) + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+    next.focus();
+    next.click();
+  });
 })();

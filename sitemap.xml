@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://docs.connecfy.com/</loc></url>
+  <url><loc>https://docs.connecfy.com/quickstart/</loc></url>
+  <url><loc>https://docs.connecfy.com/concepts/</loc></url>
+  <url><loc>https://docs.connecfy.com/how-it-works/</loc></url>
+  <url><loc>https://docs.connecfy.com/sms/sending/</loc></url>
+  <url><loc>https://docs.connecfy.com/sms/lifecycle/</loc></url>
+  <url><loc>https://docs.connecfy.com/sms/receiving/</loc></url>
+  <url><loc>https://docs.connecfy.com/sms/conversations/</loc></url>
+  <url><loc>https://docs.connecfy.com/sms/limits/</loc></url>
+  <url><loc>https://docs.connecfy.com/sms/destinations/</loc></url>
+  <url><loc>https://docs.connecfy.com/sender-numbers/</loc></url>
+  <url><loc>https://docs.connecfy.com/sender-numbers/availability/</loc></url>
+  <url><loc>https://docs.connecfy.com/sender-numbers/multiple/</loc></url>
+  <url><loc>https://docs.connecfy.com/api/authentication/</loc></url>
+  <url><loc>https://docs.connecfy.com/api/api-keys/</loc></url>
+  <url><loc>https://docs.connecfy.com/api/send-sms/</loc></url>
+  <url><loc>https://docs.connecfy.com/api/receive-sms/</loc></url>
+  <url><loc>https://docs.connecfy.com/api/account-stats/</loc></url>
+  <url><loc>https://docs.connecfy.com/api/errors/</loc></url>
+  <url><loc>https://docs.connecfy.com/api/rate-limits/</loc></url>
+  <url><loc>https://docs.connecfy.com/guides/integrating/</loc></url>
+  <url><loc>https://docs.connecfy.com/guides/sending-many/</loc></url>
+  <url><loc>https://docs.connecfy.com/guides/handling-failures/</loc></url>
+  <url><loc>https://docs.connecfy.com/guides/reliable-integrations/</loc></url>
+  <url><loc>https://docs.connecfy.com/account/usage-billing/</loc></url>
+  <url><loc>https://docs.connecfy.com/reference/</loc></url>
+  <url><loc>https://docs.connecfy.com/security/</loc></url>
+  <url><loc>https://docs.connecfy.com/security/data-handling/</loc></url>
+  <url><loc>https://docs.connecfy.com/troubleshooting/stuck-queue/</loc></url>
+  <url><loc>https://docs.connecfy.com/troubleshooting/sender-unavailable/</loc></url>
+  <url><loc>https://docs.connecfy.com/troubleshooting/auth-errors/</loc></url>
+  <url><loc>https://docs.connecfy.com/troubleshooting/common-errors/</loc></url>
+  <url><loc>https://docs.connecfy.com/changelog/</loc></url>
+</urlset>

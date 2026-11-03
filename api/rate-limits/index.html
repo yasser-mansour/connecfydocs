@@ -3,110 +3,122 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rate Limits — Connecfy Documentation</title>
-<meta name="description" content="The real, currently-configured per-minute rate limits for each Connecfy API endpoint, what happens when you exceed one, and how to back off correctly.">
+<title>Rate limits — Connecfy Documentation</title>
+<meta name="description" content="Request limits per endpoint, the 429 response and recommended polling intervals.">
 <link rel="canonical" href="https://docs.connecfy.com/api/rate-limits/">
-<meta property="og:title" content="Rate Limits — Connecfy Documentation">
-<meta property="og:description" content="The real, currently-configured per-minute rate limits for each Connecfy API endpoint, what happens when you exceed one, and how to back off correctly.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Connecfy Documentation">
+<meta property="og:title" content="Rate limits — Connecfy Documentation">
+<meta property="og:description" content="Request limits per endpoint, the 429 response and recommended polling intervals.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://docs.connecfy.com/api/rate-limits/">
-<meta name="theme-color" content="#1D4E9B">
+<meta property="og:image" content="https://docs.connecfy.com/img/og-docs.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#142B40">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="preload" href="../../fonts/manrope-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/tokens.css">
 <link rel="stylesheet" href="../../css/docs.css">
 </head>
 <body data-root="../../" data-page="/api/rate-limits/">
 <a class="skip-link" href="#main-content">Skip to content</a>
 
 <header class="topbar">
-  <button class="menu-btn" id="menu-btn" aria-label="Toggle navigation" aria-expanded="false" aria-controls="sidebar">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  <button class="menu-btn" id="menu-btn" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
   </button>
-  <a class="brand" href="../../">
-    <span class="mark">C</span>
-    Connecfy <span class="sep">/</span> <span class="subword">Docs</span>
+  <a class="brand" href="../../" aria-label="Connecfy Docs, home">
+    <img class="logo-on-light" src="../../img/connecfy-logo.svg" alt="Connecfy" width="105" height="22">
+    <img class="logo-on-dark" src="../../img/connecfy-logo-light.svg" alt="" width="105" height="22" aria-hidden="true">
+    <span class="subword">Docs</span>
   </a>
-  <nav class="topnav">
-    <a href="../../reference/">API Reference</a>
-    <a href="../../guides/first-sms/">Guides</a>
+  <nav class="topnav" aria-label="Sections">
+    <a href="../../quickstart/">Guides</a>
+    <a href="../../reference/">API reference</a>
     <a href="../../changelog/">Changelog</a>
   </nav>
   <div class="topbar-spacer"></div>
-  <div class="search-box">
-    <svg class="icon-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-    <input id="doc-search-input" type="text" placeholder="Search docs…" autocomplete="off" aria-label="Search documentation">
-    <kbd class="kbd-hint">/</kbd>
-    <div class="search-results" id="doc-search-results" role="listbox"></div>
+  <div class="search-box" role="search">
+    <svg class="icon-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+    <input id="doc-search-input" type="search" placeholder="Search the docs" autocomplete="off" aria-label="Search documentation">
+    <kbd class="kbd-hint" aria-hidden="true">/</kbd>
+    <div class="search-results" id="doc-search-results"></div>
   </div>
-  <span class="version-badge">v1</span>
-  <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode">
-    <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-    <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
+  <span class="version-badge" title="Current API version">API v1</span>
+  <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch between light and dark theme">
+    <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
   </button>
-  <a class="icon-btn" href="https://github.com/yasser-mansour/connecfy" target="_blank" rel="noopener noreferrer" aria-label="Connecfy on GitHub">
-    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.73.5.98 5.24.98 11.5c0 4.86 3.15 8.98 7.52 10.43.55.1.75-.24.75-.53v-2.06c-3.06.67-3.7-1.3-3.7-1.3-.5-1.27-1.22-1.61-1.22-1.61-1-.68.08-.67.08-.67 1.1.08 1.68 1.13 1.68 1.13.98 1.68 2.57 1.2 3.2.91.1-.71.38-1.2.7-1.47-2.44-.28-5-1.22-5-5.43 0-1.2.43-2.18 1.13-2.94-.11-.28-.49-1.4.1-2.92 0 0 .93-.3 3.04 1.12a10.6 10.6 0 0 1 5.54 0c2.11-1.42 3.04-1.12 3.04-1.12.6 1.52.22 2.64.1 2.92.71.76 1.13 1.73 1.13 2.94 0 4.22-2.57 5.15-5.02 5.42.4.34.75 1 .75 2.03v3.01c0 .3.2.64.76.53A10.99 10.99 0 0 0 23 11.5C23 5.24 18.27.5 12 .5z"/></svg>
-  </a>
+  <a class="btn-site" href="https://www.connecfy.com/login/">Dashboard</a>
 </header>
 
 <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
 <nav class="sidebar" id="sidebar" aria-label="Documentation">
-  <div id="sidebar-nav"></div>
+  <div id="sidebar-nav"><div class="sidebar-section"><h3>Getting started</h3><ul><li><a href="../../">Introduction</a></li><li><a href="../../quickstart/">Quickstart</a></li><li><a href="../../concepts/">Core concepts</a></li><li><a href="../../how-it-works/">How Connecfy works</a></li></ul></div><div class="sidebar-section"><h3>Messaging</h3><ul><li><a href="../../sms/sending/">Sending SMS</a></li><li><a href="../../sms/lifecycle/">Message statuses</a></li><li><a href="../../sms/receiving/">Receiving SMS</a></li><li><a href="../../sms/conversations/">Conversations</a></li><li><a href="../../sms/limits/">Limits and restrictions</a></li><li><a href="../../sms/destinations/">Supported destinations</a></li></ul></div><div class="sidebar-section"><h3>Sender numbers</h3><ul><li><a href="../../sender-numbers/">Sender numbers</a></li><li><a href="../../sender-numbers/availability/">Availability</a></li><li><a href="../../sender-numbers/multiple/">Multiple sender numbers</a></li></ul></div><div class="sidebar-section"><h3>API</h3><ul><li><a href="../../api/authentication/">Authentication</a></li><li><a href="../../api/api-keys/">API keys</a></li><li><a href="../../api/send-sms/">Sending SMS API</a></li><li><a href="../../api/receive-sms/">Receiving SMS API</a></li><li><a href="../../api/account-stats/">Account stats</a></li><li><a href="../../api/errors/">Errors</a></li><li><a href="../../api/rate-limits/" class="is-active" aria-current="page">Rate limits</a></li></ul></div><div class="sidebar-section"><h3>Guides</h3><ul><li><a href="../../guides/integrating/">Integrating Connecfy</a></li><li><a href="../../guides/sending-many/">Sending to many recipients</a></li><li><a href="../../guides/handling-failures/">Handling failures</a></li><li><a href="../../guides/reliable-integrations/">Building reliable integrations</a></li></ul></div><div class="sidebar-section"><h3>Account</h3><ul><li><a href="../../account/usage-billing/">Usage and billing</a></li></ul></div><div class="sidebar-section"><h3>Reference</h3><ul><li><a href="../../reference/">API reference</a></li></ul></div><div class="sidebar-section"><h3>Security</h3><ul><li><a href="../../security/">API key security</a></li><li><a href="../../security/data-handling/">Data handling</a></li></ul></div><div class="sidebar-section"><h3>Troubleshooting</h3><ul><li><a href="../../troubleshooting/stuck-queue/">Message stuck in the queue</a></li><li><a href="../../troubleshooting/sender-unavailable/">Sender number unavailable</a></li><li><a href="../../troubleshooting/auth-errors/">Authentication errors</a></li><li><a href="../../troubleshooting/common-errors/">Common errors</a></li></ul></div><div class="sidebar-section"><h3>Changelog</h3><ul><li><a href="../../changelog/">Changelog</a></li></ul></div></div>
 </nav>
 
 <div class="shell">
 <div class="content-wrap with-toc">
-<main class="content" id="main-content">
+<main class="content" id="main-content" tabindex="-1">
 
-  <h1>Rate Limits</h1>
-  <p class="lead">Limits are per endpoint, not one account-wide number, and they're keyed by client IP for unauthenticated calls or by user for authenticated ones.</p>
+<h1>Rate limits</h1>
+<p class="lead">Limits are per endpoint, not one account-wide number. Authenticated requests are counted per account.</p>
 
-  <h2 id="limits">Current limits</h2>
-  <div class="table-wrap">
-    <table class="param-table">
-      <thead><tr><th>Endpoint</th><th>Limit</th></tr></thead>
-      <tbody>
-        <tr><td><code>POST /api/v1/sms/send/</code></td><td>120 / minute</td></tr>
-        <tr><td><code>POST /api/sms/send/</code> <span style="color:var(--ink-3)">(dashboard)</span></td><td>120 / minute</td></tr>
-        <tr><td><code>POST /api/external/send/</code></td><td>120 / minute</td></tr>
-        <tr><td><code>GET /api/v1/sms/received/</code></td><td>120 / minute</td></tr>
-        <tr><td><code>GET /api/devices/&lt;id&gt;/tasks/</code> <span style="color:var(--ink-3)">(gateway polling)</span></td><td>60 / minute</td></tr>
-        <tr><td><code>GET /api/v1/sms/&lt;id&gt;/</code></td><td>Not currently rate-limited</td></tr>
-        <tr><td><code>GET /api/v1/account/stats/</code></td><td>Not currently rate-limited</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p style="font-size:13.5px;color:var(--ink-2)">The two unthrottled read endpoints are still expected to be called sensibly — see the polling interval recommendation below rather than treating the absence of an enforced limit as an invitation to poll continuously.</p>
+<h2 id="current">Current limits</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Rate limits">
+  <table class="param-table">
+    <thead><tr><th>Endpoint</th><th>Limit</th></tr></thead>
+    <tbody>
+      <tr><td><code>POST /api/v1/sms/send/</code></td><td>120 per minute</td></tr>
+      <tr><td><code>POST /api/external/send/</code></td><td>120 per minute</td></tr>
+      <tr><td><code>GET /api/v1/sms/received/</code></td><td>120 per minute</td></tr>
+      <tr><td><code>GET /api/v1/sms/&lt;id&gt;/</code></td><td>Not currently limited</td></tr>
+      <tr><td><code>GET /api/v1/account/stats/</code></td><td>Not currently limited</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>The two unlimited read endpoints are still meant to be called sensibly. Use the polling intervals below rather than treating the absence of a limit as an invitation to poll continuously.</p>
 
-  <h2 id="exceeding">When you exceed a limit</h2>
-  <div class="code-block"><div class="code-head"><span>JSON</span><button class="copy-btn" data-copy-btn><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="copy-label">Copy</span></button></div><pre><code data-copy-source><span class="tok-comment">// 429 Too Many Requests</span>
-<span class="tok-key">Retry-After</span>: 14
+<h2 id="exceeding">When you exceed a limit</h2>
+<div class="code-block"><div class="code-head"><span>http</span><button class="copy-btn" data-copy-btn type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M15 9V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3"/></svg><span class="copy-label">Copy</span></button></div><pre tabindex="0"><code data-copy-source>HTTP/1.1 429 Too Many Requests
+Retry-After: 14
 
-{ <span class="tok-key">"detail"</span>: <span class="tok-str">"Request was throttled. Expected available in 14 seconds."</span> }</code></pre></div>
-  <p>The <code>Retry-After</code> header is authoritative — it's the number of seconds until the request would succeed, computed server-side. Prefer it over a fixed guess.</p>
+{ "detail": "Request was throttled. Expected available in 14 seconds." }</code></pre></div>
+<p><code>Retry-After</code> is authoritative: it is the number of seconds until the request would succeed. Prefer it to a fixed guess.</p>
 
-  <h2 id="backoff">Recommended retry behavior</h2>
-  <ul>
-    <li>On <code>429</code>, wait at least the <code>Retry-After</code> value before retrying — don't retry immediately in a loop.</li>
-    <li>For status polling against <code>GET /api/v1/sms/&lt;id&gt;/</code>, poll no faster than every 15–20 seconds per message — that's the fastest a status could plausibly have changed, since it's gated by the same ~20-second device poll described in <a href="../../how-it-works/">How Connecfy Works</a>. Polling faster just adds load without new information.</li>
-    <li>For bulk sending, 120/minute on <code>v1/sms/send/</code> is the practical ceiling per account regardless of how many SIMs you have — pace a large batch to that rate rather than firing it all at once and handling the resulting 429s.</li>
-    <li>For an inbound sync loop against <code>GET /api/v1/sms/received/</code>, polling every 15–30 seconds is more than enough for near-real-time delivery and stays well under the limit even with a handful of parallel integrations sharing one key.</li>
-  </ul>
-  <p>More on building this correctly: <a href="../../guides/reliable-integrations/">Building Reliable Integrations</a>.</p>
+<h2 id="behaviour">Recommended behaviour</h2>
+<ul>
+  <li><strong>On <code>429</code>,</strong> wait at least the <code>Retry-After</code> value. Don't retry in a tight loop.</li>
+  <li><strong>For status checks,</strong> poll <code>GET /api/v1/sms/&lt;id&gt;/</code> no faster than every 15 to 20 seconds per message. Status rarely changes faster than that, so polling more often only spends your capacity.</li>
+  <li><strong>For large batches,</strong> 120 per minute is the practical ceiling for an account. Pace the batch to that rate. See <a href="../../guides/sending-many/">Sending to many recipients</a>.</li>
+  <li><strong>For syncing received messages,</strong> polling <code>GET /api/v1/sms/received/</code> every 15 to 30 seconds is plenty and leaves room under the limit for several integrations sharing one key.</li>
+</ul>
+<p>More on building this properly: <a href="../../guides/reliable-integrations/">Building reliable integrations</a>.</p>
 
-  <div id="page-nav-mount" class="page-nav"></div>
-
-  <div class="doc-footer">
-    <span>Connecfy API v1</span>
-    <a href="https://github.com/yasser-mansour/connecfy/edit/main/docs/api/rate-limits/index.html" target="_blank" rel="noopener noreferrer">Edit this page on GitHub</a>
-  </div>
+  <div id="page-nav-mount" class="page-nav"><a class="nav-prev" href="../../api/errors/"><span class="pn-label">&larr; Previous</span><span class="pn-title">Errors</span></a><a class="nav-next" href="../../guides/integrating/"><span class="pn-label">Next &rarr;</span><span class="pn-title">Integrating Connecfy</span></a></div>
 </main>
-<aside class="page-toc" id="page-toc">
+<aside class="page-toc" id="page-toc" aria-label="On this page">
   <div class="toc-inner">
-    <h4>On this page</h4>
+    <h2>On this page</h2>
     <ul id="page-toc-list"></ul>
   </div>
 </aside>
 </div>
 </div>
+
+<footer class="doc-site-footer">
+  <div class="doc-site-footer__inner">
+    <p>Connecfy is developed and operated by <a href="https://mansourtechnologies.com/" rel="noopener">Mansour Technologies</a>. &copy; 2026 Mansour Technologies. All rights reserved.</p>
+    <p class="doc-site-footer__links">
+      <a href="https://www.connecfy.com/">connecfy.com</a>
+      <a href="https://www.connecfy.com/contact/">Contact</a>
+      <a href="https://www.connecfy.com/legal/">Legal</a>
+      <a class="doc-site-footer__logo" href="https://mansourtechnologies.com/" rel="noopener" aria-label="Mansour Technologies"><img class="logo-on-light" src="../../img/mansour-technologies.svg" alt="Mansour Technologies" width="112" height="18" loading="lazy"><img class="logo-on-dark" src="../../img/mansour-technologies-white.svg" alt="" width="112" height="18" loading="lazy" aria-hidden="true"></a>
+    </p>
+  </div>
+</footer>
 
 <script src="../../js/nav-data.js"></script>
 <script src="../../js/search-index.js"></script>
